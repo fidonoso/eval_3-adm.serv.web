@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Base de Datos: Dumps e Importación SQL en DBeaver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',      /* Slate 950 */
+                            card: '#0b0f19',      /* Custom dark slate */
+                            border: '#1e293b',    /* Slate 800 */
+                            accent: '#336791',    /* PostgreSQL Blue */
+                            glow: '#244e70',      /* Dark Postgres Blue */
+                            cyan: '#06b6d4',
+                            magenta: '#d946ef',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #336791; }
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gradient-glow {
+            background: linear-gradient(270deg, #336791, #06b6d4, #d946ef, #336791);
+            background-size: 600% 600%;
+            animation: flow 10s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 min-h-screen selection:bg-brand-accent selection:text-brand-dark overflow-x-hidden">
+    <!-- Top Glow Header Decoration -->
+    <div class="h-1.5 w-full gradient-glow"></div>
+
+    <!-- Navigation Bar -->
+    <header class="border-b border-brand-border bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50 px-4 py-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent shadow-lg shadow-brand-accent/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V10.125M3.75 10.125v3.75m16.5-3.75v3.75m-16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125v-3.75m16.5 0v3.75" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-brand-accent uppercase tracking-widest block leading-none">SYSADMIN PRO</span>
+                    <h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                        PostgreSQL Dumps & GUI
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs text-slate-400">PostgreSQL 16/17 + DBeaver</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:px-6 lg:py-10">
+        
+        <!-- Welcome banner/intro -->
+        <div class="mb-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-brand-card to-slate-900 border border-brand-border relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-brand-accent/5 rounded-full blur-2xl"></div>
+            <div class="absolute -left-10 -top-10 w-44 h-44 bg-brand-cyan/5 rounded-full blur-2xl"></div>
+            
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-brand-border text-xs font-semibold text-brand-cyan mb-4">
+                    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                    Módulo de Gestión de Datos
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                    Estructuras de Base de Datos y Población
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Para que las dos APIs de Node.js puedan consultar información, necesitamos crear e inicializar sus respectivas bases de datos en el motor PostgreSQL. A continuación, te proporcionamos las sentencias de inicialización y los sets de datos (Dumps) para <span class="text-brand-cyan font-bold">api_users_db</span> y <span class="text-brand-magenta font-bold">api_library_db</span>.
+                </p>
+            </div>
+        </div>
+
+        <!-- PREREQUISITE: CONSOLE DATABASE CREATION -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 mb-8">
+            <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent text-xs">A</span>
+                Paso Previo Obligatorio: Crear las Bases de Datos en la Terminal
+            </h3>
+            <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                Antes de poder conectarse con DBeaver o importar los scripts, **debes tener creadas las bases de datos vacías** asignadas al usuario <code>fernando</code>. Los estudiantes deben entrar a la consola de Postgres en Ubuntu y ejecutar:
+            </p>
+
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-400 code-font">Consola del Servidor (Terminal de Ubuntu):</span>
+                </div>
+                <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                    <pre class="code-font text-xs text-brand-cyan overflow-x-auto leading-relaxed select-all" id="code-console-db"># 1. Acceder a la terminal interactiva de PostgreSQL como usuario administrador
+sudo -u postgres psql
+
+# 2. Crear las dos bases de datos asignando el rol de propietario a fernando
+CREATE DATABASE api_users_db OWNER fernando;
+CREATE DATABASE api_library_db OWNER fernando;
+
+# 3. Conceder todos los privilegios de conexión y esquema (Recomendado)
+GRANT ALL PRIVILEGES ON DATABASE api_users_db TO fernando;
+GRANT ALL PRIVILEGES ON DATABASE api_library_db TO fernando;
+
+# 4. Salir de la terminal interactiva
+\q</pre>
+                    <button onclick="copyText('code-console-db', 'btn-console-db')" id="btn-console-db" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar comandos">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- THE DUMP SCRIPTS -->
+        <div class="space-y-8">
+
+            <!-- DATABASE 1: api_users_db (Cyan) -->
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6 relative">
+                <div class="absolute top-0 left-0 w-24 h-1 bg-brand-cyan rounded-tr-full"></div>
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                    <div>
+                        <span class="px-2.5 py-1 bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold rounded-full uppercase tracking-wider block mb-2 w-max">
+                            Base de Datos: api_users_db
+                        </span>
+                        <h3 class="text-xl font-bold text-white tracking-tight">Esquema de Usuarios y Publicaciones (Posts)</h3>
+                        <p class="text-slate-400 text-xs mt-0.5">Relación: Un usuario puede tener múltiples publicaciones (1 a Muchos).</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400 code-font">Script SQL de Inicialización y Dump:</span>
+                    </div>
+                    <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                        <pre class="code-font text-[10px] sm:text-xs text-slate-300 overflow-x-auto leading-relaxed select-all max-h-96" id="code-sql-users">-- Limpieza preventiva de tablas para evitar colisiones
+DROP TABLE IF EXISTS posts CASCADE;
+DROP TABLE IF EXISTS usuarios CASCADE;
+
+-- 1. Crear la tabla de Usuarios (Master)
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    fecha_registro TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Crear la tabla de Publicaciones (Relacionada)
+CREATE TABLE posts (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    titulo VARCHAR(200) NOT NULL,
+    contenido TEXT NOT NULL,
+    fecha_creacion TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_usuario
+        FOREIGN KEY(usuario_id) 
+        REFERENCES usuarios(id) 
+        ON DELETE CASCADE
+);
+
+-- 3. Población de datos de prueba de Usuarios
+INSERT INTO usuarios (nombre, email) VALUES
+('Alejandro Silva', 'alejandro.silva@sysadmin.pro'),
+('Beatriz Mendoza', 'beatriz.mendoza@sysadmin.pro'),
+('Claudio Morales', 'claudio.morales@sysadmin.pro');
+
+-- 4. Población de datos de prueba de Publicaciones (Posts)
+INSERT INTO posts (usuario_id, titulo, contenido) VALUES
+(1, 'Introducción a contenedores Docker', 'En este artículo revisaremos el ciclo de vida de los contenedores y los comandos fundamentales de Docker CLI.'),
+(1, 'Estrategias de caching con Redis', 'Descubre cómo aliviar la carga de tu base de datos principal PostgreSQL implementando un middleware de caché con Redis.'),
+(2, 'Optimización de NGINX en producción', 'Consejos esenciales para configurar límites de subida de archivos (client_max_body_size), buffers de red y compresión gzip de forma profesional.'),
+(3, 'Despliegues seguros con Git y PM2', 'Construyendo un workflow automatizado para descargar actualizaciones de repositorios privados directamente en el servidor y reiniciar de forma transparente con PM2.');</pre>
+                        <button onclick="copyText('code-sql-users', 'btn-sql-users')" id="btn-sql-users" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar Dump SQL">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DATABASE 2: api_library_db (Magenta) -->
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6 relative">
+                <div class="absolute top-0 left-0 w-24 h-1 bg-brand-magenta rounded-tr-full"></div>
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                    <div>
+                        <span class="px-2.5 py-1 bg-brand-magenta/10 border border-brand-magenta/30 text-brand-magenta text-xs font-bold rounded-full uppercase tracking-wider block mb-2 w-max">
+                            Base de Datos: api_library_db
+                        </span>
+                        <h3 class="text-xl font-bold text-white tracking-tight">Esquema de Autores y Libros</h3>
+                        <p class="text-slate-400 text-xs mt-0.5">Relación: Un autor tiene registrados muchos libros (1 a Muchos).</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400 code-font">Script SQL de Inicialización y Dump:</span>
+                    </div>
+                    <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                        <pre class="code-font text-[10px] sm:text-xs text-slate-300 overflow-x-auto leading-relaxed select-all max-h-96" id="code-sql-lib">-- Limpieza preventiva de tablas para evitar colisiones
+DROP TABLE IF EXISTS libros CASCADE;
+DROP TABLE IF EXISTS autores CASCADE;
+
+-- 1. Crear la tabla de Autores (Master)
+CREATE TABLE autores (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(150) NOT NULL,
+    nacionalidad VARCHAR(100) NOT NULL,
+    fecha_nacimiento DATE
+);
+
+-- 2. Crear la tabla de Libros (Relacionada)
+CREATE TABLE libros (
+    id SERIAL PRIMARY KEY,
+    autor_id INT NOT NULL,
+    titulo VARCHAR(250) NOT NULL,
+    anio_publicacion INT NOT NULL,
+    isbn VARCHAR(20) UNIQUE,
+    CONSTRAINT fk_autor
+        FOREIGN KEY(autor_id) 
+        REFERENCES autores(id) 
+        ON DELETE CASCADE
+);
+
+-- 3. Población de datos de prueba de Autores
+INSERT INTO autores (nombre, nacionalidad, fecha_nacimiento) VALUES
+('Gabriel García Márquez', 'Colombiana', '1927-03-06'),
+('Isabel Allende', 'Chilena', '1942-08-02'),
+('Jorge Luis Borges', 'Argentina', '1899-08-24');
+
+-- 4. Población de datos de prueba de Libros
+INSERT INTO libros (autor_id, titulo, anio_publicacion, isbn) VALUES
+(1, 'Cien años de soledad', 1967, '978-0307474728'),
+(1, 'El amor en los tiempos del cólera', 1985, '978-0307387264'),
+(2, 'La casa de los espíritus', 1982, '978-1501117015'),
+(2, 'Paula', 1994, '978-0060951306'),
+(3, 'Ficciones', 1944, '978-0307950925'),
+(3, 'El Aleph', 1949, '978-0307950932');</pre>
+                        <button onclick="copyText('code-sql-lib', 'btn-sql-lib')" id="btn-sql-lib" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar Dump SQL">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP BY STEP IMPORTER GUIDE -->
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent text-xs">B</span>
+                    Guía de Importación en DBeaver
+                </h3>
+                
+                <div class="space-y-4 text-slate-300 text-sm">
+                    <p>
+                        Para ejecutar estos scripts de base de datos desde la interfaz gráfica de DBeaver, indícales a tus estudiantes que sigan estos pasos secuenciales:
+                    </p>
+
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <ol class="list-decimal list-inside space-y-3.5 text-xs sm:text-sm">
+                            <li>
+                                <strong class="text-white">Conectarse a PostgreSQL en DBeaver:</strong> Abre DBeaver, crea una nueva conexión seleccionando <strong class="text-brand-cyan">PostgreSQL</strong> e ingresa las credenciales locales de tu usuario:
+                                <ul class="list-disc list-inside ml-6 mt-1.5 text-slate-400 space-y-1">
+                                    <li>Host: <code class="code-font text-white bg-slate-800 px-1 py-0.5 rounded text-xs">localhost</code></li>
+                                    <li>Port: <code class="code-font text-white bg-slate-800 px-1 py-0.5 rounded text-xs">5432</code></li>
+                                    <li>User: <code class="code-font text-white bg-slate-800 px-1 py-0.5 rounded text-xs">fernando</code></li>
+                                    <li>Password: <code class="code-font text-white bg-slate-800 px-1 py-0.5 rounded text-xs">fernando.123</code></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong class="text-white">Seleccionar la Base de Datos Correcta:</strong> 
+                                En el panel de navegación izquierdo (Explorador de Base de Datos), despliega tu servidor PostgreSQL, ve a la carpeta <code class="code-font text-white bg-slate-800 px-1 rounded text-xs">Bases de datos</code>, haz clic secundario sobre <strong class="text-brand-cyan">api_users_db</strong> y selecciona <strong class="text-white">Editor SQL &gt; Nuevo editor SQL</strong>.
+                            </li>
+                            <li>
+                                <strong class="text-white">Ejecutar el Script de Usuarios:</strong> 
+                                Copia el código SQL completo de la sección <strong class="text-brand-cyan">api_users_db</strong>, pégalo en la hoja en blanco del Editor SQL en DBeaver y presiona <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-xs text-white">Alt + X</kbd> (o haz clic en el icono del rayo naranja del menú lateral para "Ejecutar script SQL").
+                            </li>
+                            <li>
+                                <strong class="text-white">Repetir para la Base de Datos de Biblioteca:</strong>
+                                Ahora haz clic secundario sobre <strong class="text-brand-magenta">api_library_db</strong> en el panel izquierdo, abre un <strong class="text-white">Nuevo editor SQL</strong>, copia el código de la sección de libros y ejecútalo de la misma manera.
+                            </li>
+                            <li>
+                                <strong class="text-white">Verificar la Carga:</strong>
+                                Haz clic derecho sobre la carpeta <code class="code-font text-slate-300">Tablas</code> de cada base de datos y presiona <strong class="text-white">Refrescar (F5)</strong>. Deberías ver las tablas creadas y, al seleccionarlas, ver los registros de prueba cargados correctamente.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-brand-border/40 bg-brand-dark/50 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 text-xs text-slate-500">
+            <p>© 2026 Guía de Dumps de Base de Datos - Sysadmin Pro Lab.</p>
+        </div>
+    </footer>
+
+    <!-- Copy to Clipboard JS -->
+    <script>
+        function copyText(elementId, buttonId) {
+            const element = document.getElementById(elementId);
+            const button = document.getElementById(buttonId);
+            
+            // Extract code text
+            const textToCopy = element.innerText || element.textContent;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'absolute';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    const originalHTML = button.innerHTML;
+                    button.innerHTML = `
+                        <span class="text-[10px] text-brand-accent font-bold uppercase code-font flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            ¡Copiado!
+                        </span>
+                    `;
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Error al intentar copiar el script', err);
+            }
+            
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>

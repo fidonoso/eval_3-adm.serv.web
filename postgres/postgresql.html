@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Instalación de PostgreSQL en Ubuntu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',
+                            card: '#0b0f19',
+                            border: '#1e293b',
+                            accent: '#336791',
+                            glow: '#2d5a87',
+                            cyan: '#06b6d4',
+                            magenta: '#d946ef',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #336791; }
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gradient-glow {
+            background: linear-gradient(270deg, #336791, #06b6d4, #d946ef, #336791);
+            background-size: 600% 600%;
+            animation: flow 10s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 min-h-screen selection:bg-brand-accent selection:text-brand-dark overflow-x-hidden">
+    <div class="h-1.5 w-full gradient-glow"></div>
+
+    <header class="border-b border-brand-border bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50 px-4 py-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent shadow-lg shadow-brand-accent/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-brand-accent uppercase tracking-widest block leading-none">SYSADMIN PRO</span>
+                    <h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                        Guía PostgreSQL
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs text-slate-400">PostgreSQL APT Repository (PGDG)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-6 sm:px-6 lg:py-10">
+        <div class="mb-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-brand-card to-slate-900 border border-brand-border relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-brand-accent/5 rounded-full blur-2xl"></div>
+            <div class="absolute -left-10 -top-10 w-44 h-44 bg-brand-cyan/5 rounded-full blur-2xl"></div>
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-brand-border text-xs font-semibold text-brand-cyan mb-4">
+                    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                    Ubuntu 22.04 LTS / 24.04 LTS
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                    Instalación de PostgreSQL desde el Repositorio Oficial
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    La mejor opción para tener una versión reciente de PostgreSQL en Ubuntu es usar el repositorio oficial de <strong class="text-brand-accent">PostgreSQL APT Repository (PGDG)</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 1: Actualizar sistema</h3>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">sudo apt update && sudo apt upgrade -y</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 2: Instalar dependencias</h3>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">sudo apt install curl ca-certificates gnupg lsb-release -y</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 3: Importar la clave oficial</h3>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee /usr/share/keyrings/postgresql.gpg > /dev/null</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 4: Agregar repositorio oficial PGDG</h3>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">echo "deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-accent/40 rounded-2xl p-6 relative">
+                <div class="absolute top-0 left-0 w-20 h-1 bg-brand-accent rounded-tr-full"></div>
+                <h3 class="text-lg font-bold text-white mb-2">Paso 5: Instalar PostgreSQL</h3>
+                <p class="text-slate-300 text-sm mb-4">Esto instalará la última versión estable disponible:</p>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4 space-y-3">
+                    <code class="code-font text-sm text-brand-cyan break-all">sudo apt update</code>
+                    <code class="code-font text-sm text-brand-cyan break-all">sudo apt install postgresql postgresql-contrib -y</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 6: Verificar instalación</h3>
+                <div class="space-y-4 mt-4">
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Verificar versión:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">psql --version</code>
+                    </div>
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Ver servicio:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">systemctl status postgresql</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 7: Entrar al usuario postgres</h3>
+                <div class="space-y-4 mt-4">
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <code class="code-font text-sm text-brand-cyan break-all">sudo -i -u postgres</code>
+                    </div>
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Abrir consola PostgreSQL:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">psql</code>
+                    </div>
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Salir:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">\q</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 8: Crear contraseña para postgres</h3>
+                <p class="text-slate-300 text-sm mb-4">Dentro de psql:</p>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">ALTER USER postgres WITH PASSWORD 'cft.pg123';</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 9: Habilitar conexiones remotas (opcional)</h3>
+                <div class="space-y-4 mt-4">
+                    <div>
+                        <p class="text-xs text-slate-400 mb-2">Editar postgresql.conf:</p>
+                        <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                            <code class="code-font text-sm text-brand-cyan break-all">sudo nano /etc/postgresql/18/main/postgresql.conf</code>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Buscar y cambiar:</p>
+                        <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                            <code class="code-font text-sm text-red-400">#listen_addresses = 'localhost'</code>
+                            <br><span class="text-slate-400">→</span><br>
+                            <code class="code-font text-sm text-brand-accent">listen_addresses = '*'</code>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 mb-2">Editar pg_hba.conf:</p>
+                        <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                            <code class="code-font text-sm text-brand-cyan break-all">sudo nano /etc/postgresql/*/main/pg_hba.conf</code>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Agregar al final:</p>
+                        <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                            <code class="code-font text-sm text-brand-cyan break-all">host all all 0.0.0.0/0 scram-sha-256</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 10: Reiniciar PostgreSQL</h3>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">sudo systemctl restart postgresql</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 11: Abrir puerto en firewall (si tienes ufw instalado y activado)</h3>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">sudo ufw allow 5432/tcp</code>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Paso 12: Crear base de datos y usuario</h3>
+                <div class="space-y-4 mt-4">
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Entrar a psql:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">sudo -u postgres psql</code>
+                    </div>
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Crear usuario:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">CREATE USER fernando WITH ENCRYPTED PASSWORD 'fernando.123';</code>
+                    </div>
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Crear base de datos:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">CREATE DATABASE api_users_db OWNER fernando;</code>
+                    </div>
+                    <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                        <p class="text-xs text-slate-400 mb-2">Dar permisos:</p>
+                        <code class="code-font text-sm text-brand-cyan break-all">GRANT ALL PRIVILEGES ON DATABASE api_users_db TO fernando;</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-brand-accent/40 rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Verificar puertos abiertos</h3>
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4 mt-4">
+                    <code class="code-font text-sm text-brand-cyan break-all">sudo ss -tulpn | grep 5432</code>
+                </div>
+                <p class="text-slate-300 text-sm mt-4">Deberías ver a PostgreSQL escuchando en <code>0.0.0.0:5432</code> o <code>127.0.0.1:5432</code> según tu configuración.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-brand-border/40 bg-brand-dark/50 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 text-xs text-slate-500 space-y-2">
+            <p>© 2026 Guía de Instalación de PostgreSQL en Ubuntu.</p>
+        </div>
+    </footer>
+</body>
+</html>

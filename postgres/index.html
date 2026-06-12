@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice - PostgreSQL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',
+                            card: '#0b0f19',
+                            border: '#1e293b',
+                            accent: '#336791',
+                            glow: '#2d5a87',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gradient-glow {
+            background: linear-gradient(270deg, #336791, #06b6d4, #336791);
+            background-size: 600% 600%;
+            animation: flow 10s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 min-h-screen selection:bg-brand-accent selection:text-brand-dark overflow-x-hidden">
+    <div class="h-1.5 w-full gradient-glow"></div>
+
+    <header class="border-b border-brand-border bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50 px-4 py-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent shadow-lg shadow-brand-accent/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-brand-accent uppercase tracking-widest block leading-none">SYSADMIN PRO</span>
+                    <h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                        PostgreSQL
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-6 sm:px-6 lg:py-10">
+        <div class="mb-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-brand-card to-slate-900 border border-brand-border relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-brand-accent/5 rounded-full blur-2xl"></div>
+            <div class="absolute -left-10 -top-10 w-44 h-44 bg-brand-cyan/5 rounded-full blur-2xl"></div>
+            <div class="max-w-3xl">
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                    Índice de Guías PostgreSQL
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Selecciona una guía para continuar:
+                </p>
+            </div>
+        </div>
+
+        <div class="grid gap-6">
+            <a href="postgresql.html" class="block p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-accent/50 transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-brand-accent transition-colors">
+                            Guía de Instalación de PostgreSQL
+                        </h3>
+                        <p class="text-slate-400 text-sm">
+                            Cómo instalar PostgreSQL desde el repositorio oficial PGDG en Ubuntu
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="postgres_dump.html" class="block p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-accent/50 transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0l-4 4m4-4v12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-brand-accent transition-colors">
+                            Guía de Respaldo y Restauración de PostgreSQL
+                        </h3>
+                        <p class="text-slate-400 text-sm">
+                            Cómo hacer dump y restaurar bases de datos PostgreSQL
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="border-t border-brand-border/40 bg-brand-dark/50 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 text-xs text-slate-500 space-y-2">
+            <p>© 2026 Índice de Guías PostgreSQL.</p>
+        </div>
+    </footer>
+</body>
+</html>

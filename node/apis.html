@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Desarrollo: APIs REST con Node.js, Express y PostgreSQL (ESM)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',      /* Slate 950 */
+                            card: '#0b0f19',      /* Custom dark slate */
+                            border: '#1e293b',    /* Slate 800 */
+                            accent: '#a855f7',    /* Purple 500 (ESM / JS flow) */
+                            glow: '#7c3aed',      /* Violet 600 */
+                            cyan: '#06b6d4',
+                            magenta: '#d946ef',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gradient-glow {
+            background: linear-gradient(270deg, #a855f7, #06b6d4, #d946ef, #a855f7);
+            background-size: 600% 600%;
+            animation: flow 10s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 min-h-screen selection:bg-brand-accent selection:text-brand-dark overflow-x-hidden">
+    <!-- Top Glow Header Decoration -->
+    <div class="h-1.5 w-full gradient-glow"></div>
+
+    <!-- Navigation Bar -->
+    <header class="border-b border-brand-border bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50 px-4 py-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent shadow-lg shadow-brand-accent/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-brand-accent uppercase tracking-widest block leading-none">SYSADMIN PRO</span>
+                    <h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                        Guía de APIs Node.js (ESM)
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs text-slate-400">Node.js v20+ & Express Framework</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:px-6 lg:py-10">
+        
+        <!-- Welcome Banner -->
+        <div class="mb-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-brand-card to-slate-900 border border-brand-border relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-brand-accent/5 rounded-full blur-2xl"></div>
+            <div class="absolute -left-10 -top-10 w-44 h-44 bg-brand-cyan/5 rounded-full blur-2xl"></div>
+            
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-brand-border text-xs font-semibold text-brand-cyan mb-4">
+                    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                    Backend stack: Express + PostgreSQL
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                    Construcción de APIs REST en Node.js
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    A continuación, crearemos dos APIs independientes en tu servidor Ubuntu. Ambas se ejecutan en puertos diferentes de la misma máquina local y se conectan a bases de datos PostgreSQL separadas con soporte nativo de módulos ES (<strong class="text-brand-accent">import/export</strong>).
+                </p>
+            </div>
+        </div>
+
+        <!-- Directory Roadmap & Initialization Instructions -->
+        <div class="bg-brand-card border border-brand-border rounded-2xl p-6 mb-8">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan text-xs">1</span>
+                Paso Inicial: Preparación de Directorios y Dependencias
+            </h3>
+            <p class="text-slate-300 text-sm mb-4">
+                En la terminal de Ubuntu, tus estudiantes deben crear las carpetas para aislar los dos proyectos de Node y luego inicializar e instalar las dependencias básicas:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- API Users Folder Setup -->
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                    <h4 class="text-brand-cyan text-sm font-bold mb-2">Para API 1: api_users</h4>
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-400">Ejecuta los siguientes comandos:</p>
+                        <div class="relative bg-brand-dark border border-brand-border rounded-lg p-3 group">
+                            <code class="code-font text-xs text-brand-cyan block whitespace-pre-line leading-relaxed" id="cmd-init-users">mkdir -p ~/api_users
+cd ~/api_users
+npm init -y
+npm install express pg</code>
+                            <button onclick="copyText('cmd-init-users', 'btn-init-users')" id="btn-init-users" class="absolute right-3 top-3 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar Comando">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Library Folder Setup -->
+                <div class="bg-slate-900 border border-brand-border rounded-xl p-4">
+                    <h4 class="text-brand-magenta text-sm font-bold mb-2">Para API 2: api_library</h4>
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-400">Ejecuta los siguientes comandos:</p>
+                        <div class="relative bg-brand-dark border border-brand-border rounded-lg p-3 group">
+                            <code class="code-font text-xs text-brand-magenta block whitespace-pre-line leading-relaxed" id="cmd-init-lib">mkdir -p ~/api_library
+cd ~/api_library
+npm init -y
+npm install express pg</code>
+                            <button onclick="copyText('cmd-init-lib', 'btn-init-lib')" id="btn-init-lib" class="absolute right-3 top-3 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar Comando">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ESM Activation Hint -->
+            <div class="p-4 rounded-xl bg-brand-accent/5 border border-brand-accent/20 mt-5 text-xs text-slate-300">
+                <span class="font-bold text-brand-accent uppercase block mb-1">¡IMPORTANTE: Habilitar ESM!</span>
+                Para poder usar <code class="code-font text-brand-cyan">import</code> y <code class="code-font text-brand-cyan">export</code> nativos de Node.js, los estudiantes deben editar el archivo <code class="code-font text-white">package.json</code> generado en ambas carpetas y agregar la línea <code class="code-font text-yellow-400">"type": "module"</code> justo debajo de "name".
+            </div>
+        </div>
+
+        <!-- TAB SECTION FOR BOTH APIS -->
+        <div class="space-y-12">
+
+            <!-- API 1 SECTION: USERS (PORT 3000) -->
+            <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-8 relative">
+                <div class="absolute top-0 left-0 w-24 h-1 bg-brand-cyan rounded-tr-full"></div>
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <span class="px-3 py-1 bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold rounded-full uppercase tracking-wider mb-2 inline-block">
+                            API 1 (Puerto Interno 3000)
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">API de Usuarios (api_users)</h3>
+                        <p class="text-slate-400 text-xs mt-1">Conecta a la base de datos <strong class="text-brand-cyan">api_users_db</strong></p>
+                    </div>
+                    <div class="text-xs text-slate-400 code-font">
+                        DB User: fernando | DB Port: 5432
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- File 1: db.js -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400 code-font">Archivo: <strong class="text-white">db.js</strong></span>
+                            <span class="text-xs text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Pool Connection</span>
+                        </div>
+                        <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                            <pre class="code-font text-xs text-slate-300 overflow-x-auto leading-relaxed select-all" id="code-users-db">import pg from 'pg';
+
+const { Pool } = pg;
+
+// Configuración del Pool de conexión a PostgreSQL
+export const pool = new Pool({
+  host: '127.0.0.1', // Localhost
+  port: 5432,        // Puerto por defecto de Postgres
+  user: 'fernando',
+  password: 'fernando.123',
+  database: 'api_users_db' // Base de datos específica para esta API
+});
+
+// Prueba inicial de conexión
+pool.query('SELECT NOW()', (err, res) => {
+  if (err) {
+    console.error('❌ Error de conexión en api_users_db:', err.stack);
+  } else {
+    console.log('✅ Conexión exitosa a api_users_db en puerto 5432');
+  }
+});</pre>
+                            <button onclick="copyText('code-users-db', 'btn-users-db')" id="btn-users-db" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar código">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File 2: index.js -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400 code-font">Archivo: <strong class="text-white">index.js</strong></span>
+                            <span class="text-xs text-brand-cyan flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse"></span> Express Server</span>
+                        </div>
+                        <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                            <pre class="code-font text-[11px] sm:text-xs text-slate-300 overflow-x-auto leading-relaxed select-all" id="code-users-index">import express from 'express';
+import { pool } from './db.js';
+
+const app = express();
+const PORT = 3000; // API de Usuarios escucha en el puerto 3000
+
+// Middleware para procesar peticiones JSON
+app.use(express.json());
+
+// Endpoint base para verificar salud del servidor
+app.get('/', (req, res) => {
+  res.json({ message: "Servidor de Usuarios (API 1) Operativo", database: "api_users_db" });
+});
+
+// 1. Obtener la lista completa de usuarios
+app.get('/usuarios', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM usuarios ORDER BY id ASC');
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error de servidor al obtener usuarios" });
+  }
+});
+
+// 2. Obtener los posts creados por un usuario específico (Relación 1 a Muchos)
+app.get('/usuarios/:id/posts', async (req, res) => {
+  const { id } = req.params;
+  try {
+    // Consulta SQL con JOIN parametrizado para evitar inyecciones SQL
+    const query = `
+      SELECT u.nombre, u.email, p.id AS post_id, p.titulo, p.contenido 
+      FROM usuarios u
+      INNER JOIN posts p ON u.id = p.usuario_id
+      WHERE u.id = $1
+    `;
+    const result = await pool.query(query, [id]);
+    
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "No se encontraron posts para este usuario o el usuario no existe" });
+    }
+    
+    res.json({
+      usuario: result.rows[0].nombre,
+      email: result.rows[0].email,
+      posts: result.rows.map(row => ({
+        id: row.post_id,
+        titulo: row.titulo,
+        contenido: row.contenido
+      }))
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al consultar los posts del usuario" });
+  }
+});
+
+// 3. Crear un nuevo usuario
+app.post('/usuarios', async (req, res) => {
+  const { nombre, email } = req.body;
+  if (!nombre || !email) {
+    return res.status(400).json({ error: "Campos 'nombre' y 'email' son requeridos" });
+  }
+  try {
+    const query = 'INSERT INTO usuarios (nombre, email) VALUES ($1, $2) RETURNING *';
+    const result = await pool.query(query, [nombre, email]);
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al intentar registrar el usuario" });
+  }
+});
+
+// 4. Crear un post para un usuario
+app.post('/posts', async (req, res) => {
+  const { usuario_id, titulo, contenido } = req.body;
+  if (!usuario_id || !titulo || !contenido) {
+    return res.status(400).json({ error: "Campos 'usuario_id', 'titulo' y 'contenido' son requeridos" });
+  }
+  try {
+    const query = 'INSERT INTO posts (usuario_id, titulo, contenido) VALUES ($1, $2, $3) RETURNING *';
+    const result = await pool.query(query, [usuario_id, titulo, contenido]);
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al registrar el post" });
+  }
+});
+
+// Inicializar el servidor interno en el puerto 3000
+app.listen(PORT, () => {
+  console.log(`🚀 API de Usuarios corriendo en http://localhost:${PORT}`);
+});</pre>
+                            <button onclick="copyText('code-users-index', 'btn-users-index')" id="btn-users-index" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar código">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API 2 SECTION: LIBRARY (PORT 5000) -->
+            <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-8 relative">
+                <div class="absolute top-0 left-0 w-24 h-1 bg-brand-magenta rounded-tr-full"></div>
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <span class="px-3 py-1 bg-brand-magenta/10 border border-brand-magenta/30 text-brand-magenta text-xs font-bold rounded-full uppercase tracking-wider mb-2 inline-block">
+                            API 2 (Puerto Interno 5000)
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">API de Biblioteca (api_library)</h3>
+                        <p class="text-slate-400 text-xs mt-1">Conecta a la base de datos <strong class="text-brand-magenta">api_library_db</strong></p>
+                    </div>
+                    <div class="text-xs text-slate-400 code-font">
+                        DB User: fernando | DB Port: 5432
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- File 1: db.js -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400 code-font">Archivo: <strong class="text-white">db.js</strong></span>
+                            <span class="text-xs text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Pool Connection</span>
+                        </div>
+                        <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                            <pre class="code-font text-xs text-slate-300 overflow-x-auto leading-relaxed select-all" id="code-lib-db">import pg from 'pg';
+
+const { Pool } = pg;
+
+// Configuración del Pool de conexión a PostgreSQL
+export const pool = new Pool({
+  host: '127.0.0.1', // Localhost
+  port: 5432,        // Puerto por defecto de Postgres
+  user: 'fernando',
+  password: 'fernando.123',
+  database: 'api_library_db' // Base de datos específica para esta API de libros
+});
+
+// Prueba inicial de conexión
+pool.query('SELECT NOW()', (err, res) => {
+  if (err) {
+    console.error('❌ Error de conexión en api_library_db:', err.stack);
+  } else {
+    console.log('✅ Conexión exitosa a api_library_db en puerto 5432');
+  }
+});</pre>
+                            <button onclick="copyText('code-lib-db', 'btn-lib-db')" id="btn-lib-db" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar código">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File 2: index.js -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400 code-font">Archivo: <strong class="text-white">index.js</strong></span>
+                            <span class="text-xs text-brand-magenta flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-brand-magenta animate-pulse"></span> Express Server</span>
+                        </div>
+                        <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                            <pre class="code-font text-[11px] sm:text-xs text-slate-300 overflow-x-auto leading-relaxed select-all" id="code-lib-index">import express from 'express';
+import { pool } from './db.js';
+
+const app = express();
+const PORT = 5000; // API de Biblioteca escucha en el puerto 5000
+
+// Middleware para procesar peticiones JSON
+app.use(express.json());
+
+// Endpoint base para verificar salud del servidor
+app.get('/', (req, res) => {
+  res.json({ message: "Servidor de Biblioteca (API 2) Operativo", database: "api_library_db" });
+});
+
+// 1. Obtener todos los autores
+app.get('/autores', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM autores ORDER BY id ASC');
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error de servidor al obtener autores" });
+  }
+});
+
+// 2. Obtener los libros de un autor específico (Relación 1 a Muchos)
+app.get('/autores/:id/libros', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const query = `
+      SELECT a.nombre, a.nacionalidad, l.id AS libro_id, l.titulo, l.anio_publicacion 
+      FROM autores a
+      INNER JOIN libros l ON a.id = l.autor_id
+      WHERE a.id = $1
+    `;
+    const result = await pool.query(query, [id]);
+    
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "No se encontraron libros para este autor o el autor no existe" });
+    }
+    
+    res.json({
+      autor: result.rows[0].nombre,
+      nacionalidad: result.rows[0].nacionalidad,
+      libros: result.rows.map(row => ({
+        id: row.libro_id,
+        titulo: row.titulo,
+        anio_publicacion: row.anio_publicacion
+      }))
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al consultar los libros del autor" });
+  }
+});
+
+// 3. Crear un nuevo autor
+app.post('/autores', async (req, res) => {
+  const { nombre, nacionalidad } = req.body;
+  if (!nombre || !nacionalidad) {
+    return res.status(400).json({ error: "Campos 'nombre' y 'nacionalidad' son requeridos" });
+  }
+  try {
+    const query = 'INSERT INTO autores (nombre, nacionalidad) VALUES ($1, $2) RETURNING *';
+    const result = await pool.query(query, [nombre, nacionalidad]);
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al intentar registrar el autor" });
+  }
+});
+
+// 4. Crear un libro asociado a un autor
+app.post('/libros', async (req, res) => {
+  const { autor_id, titulo, anio_publicacion } = req.body;
+  if (!autor_id || !titulo || !anio_publicacion) {
+    return res.status(400).json({ error: "Campos 'autor_id', 'titulo' y 'anio_publicacion' son requeridos" });
+  }
+  try {
+    const query = 'INSERT INTO libros (autor_id, titulo, anio_publicacion) VALUES ($1, $2, $3) RETURNING *';
+    const result = await pool.query(query, [autor_id, titulo, anio_publicacion]);
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al registrar el libro" });
+  }
+});
+
+// Inicializar el servidor interno en el puerto 5000
+app.listen(PORT, () => {
+  console.log(`🚀 API de Biblioteca corriendo en http://localhost:${PORT}`);
+});</pre>
+                            <button onclick="copyText('code-lib-index', 'btn-lib-index')" id="btn-lib-index" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar código">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Section: How to Run -->
+        <div class="mt-8 p-6 rounded-2xl bg-brand-card border border-brand-border">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan text-xs">2</span>
+                Ejecución en segundo plano (PM2)
+            </h3>
+            <p class="text-slate-300 text-sm mb-4 leading-relaxed">
+                Para que ambas APIs corran al mismo tiempo en el servidor de forma persistente y no bloqueen la terminal, utiliza **PM2**. Una vez creados los archivos, enséñale a los alumnos a ejecutar:
+            </p>
+
+            <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 group">
+                <code class="code-font text-xs text-brand-cyan block whitespace-pre-line leading-relaxed" id="cmd-pm2-run"># Iniciar API 1 (Usuarios)
+cd ~/api_users
+pm2 start index.js --name "api-users"
+
+# Iniciar API 2 (Biblioteca)
+cd ~/api_library
+pm2 start index.js --name "api-library"
+
+# Verificar estado de los procesos corriendo
+pm2 list</code>
+                <button onclick="copyText('cmd-pm2-run', 'btn-pm2-run')" id="btn-pm2-run" class="absolute right-4 top-4 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar comandos">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-brand-border/40 bg-brand-dark/50 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 text-xs text-slate-500">
+            <p>© 2026 Guía de Construcción de APIs Node.js - Sysadmin Pro Lab.</p>
+        </div>
+    </footer>
+
+    <!-- Copy to Clipboard Logic -->
+    <script>
+        function copyText(elementId, buttonId) {
+            const element = document.getElementById(elementId);
+            const button = document.getElementById(buttonId);
+            
+            // Extract code content safely
+            const textToCopy = element.innerText || element.textContent;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'absolute';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    const originalHTML = button.innerHTML;
+                    button.innerHTML = `
+                        <span class="text-[10px] text-brand-cyan font-bold uppercase code-font flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            ¡Copiado!
+                        </span>
+                    `;
+                    setTimeout(() => {
+                        button.innerHTML = originalHTML;
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('No se pudo copiar el texto', err);
+            }
+            
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos Propuestos — Administración de Servicios Web</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#030712',
+                            900: '#0b0f19',
+                            800: '#111827',
+                            700: '#1f2937',
+                            600: '#374151',
+                        },
+                        cyber: {
+                            cyan: '#06b6d4',
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            green: '#10b981',
+                            yellow: '#f59e0b',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 15px rgba(6, 182, 212, 0.4)',
+                        'neon-purple': '0 0 15px rgba(168, 85, 247, 0.4)',
+                        'neon-pink': '0 0 15px rgba(236, 72, 153, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+        .glow-text-cyan {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+        .glow-text-purple {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-100 min-h-screen selection:bg-cyber-purple selection:text-white">
+
+    <!-- Header / Hero Section -->
+    <header class="relative overflow-hidden border-b border-dark-800 bg-dark-900/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="absolute inset-0 bg-gradient-to-r from-cyber-cyan/10 via-cyber-purple/10 to-cyber-pink/10 opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4 relative">
+            
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-cyber-cyan via-cyber-purple to-cyber-pink p-[2px] shadow-neon-purple">
+                    <div class="h-full w-full bg-dark-950 rounded-[10px] flex items-center justify-center">
+                        <svg class="h-5 w-5 text-cyber-cyan animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink bg-clip-text text-transparent">
+                        Evaluación Complementaria
+                    </h1>
+                    <p class="text-xs text-gray-400">Administración de Servicios Web — VM Ubuntu + PostgreSQL + Node.js + NGINX</p>
+                </div>
+            </div>
+
+            <!-- Navegación rápida -->
+            <nav class="flex flex-wrap gap-2 text-xs">
+                <a href="#arquitectura" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-cyan transition-all text-gray-300 hover:text-cyber-cyan">Arquitectura</a>
+                <a href="#requisitos" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-purple transition-all text-gray-300 hover:text-cyber-purple">Requisitos</a>
+                <a href="#proyectos" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-pink transition-all text-gray-300 hover:text-cyber-pink">Proyectos (15)</a>
+                <a href="#evaluacion" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-green transition-all text-gray-300 hover:text-cyber-green">Rúbrica</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+        
+        <!-- Welcome Banner -->
+        <section class="relative rounded-3xl overflow-hidden border border-dark-800 bg-gradient-to-b from-dark-900 to-dark-950 p-8 sm:p-12">
+            <div class="absolute -right-24 -top-24 w-96 h-96 bg-cyber-purple/10 rounded-full blur-3xl"></div>
+            <div class="absolute -left-24 -bottom-24 w-96 h-96 bg-cyber-cyan/10 rounded-full blur-3xl"></div>
+            
+            <div class="relative max-w-3xl space-y-6">
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-semibold bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-ping"></span>
+                    Práctica Individual en Máquina Virtual
+                </span>
+                <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                    Desafía tus habilidades en <span class="bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink bg-clip-text text-transparent">Infraestructura y Backend</span>
+                </h2>
+                <p class="text-base sm:text-lg text-gray-400">
+                    Selecciona una de las 15 propuestas arquitectónicas para construir un servicio web escalable, seguro y con despliegue profesional. Configurarás proxy inverso, certificados SSL, bases de datos restringidas y APIs modernas en un ecosistema real de Linux.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <div class="flex items-center gap-2 bg-dark-850 px-4 py-2.5 rounded-xl border border-dark-800">
+                        <span class="text-cyber-purple font-bold font-mono">NODE.JS</span>
+                        <span class="text-gray-500">|</span>
+                        <span class="text-xs text-gray-400">ES Modules</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-dark-850 px-4 py-2.5 rounded-xl border border-dark-800">
+                        <span class="text-cyber-cyan font-bold font-mono">POSTGRESQL</span>
+                        <span class="text-gray-500">|</span>
+                        <span class="text-xs text-gray-400">PGDG v18+</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-dark-850 px-4 py-2.5 rounded-xl border border-dark-800">
+                        <span class="text-cyber-pink font-bold font-mono">NGINX</span>
+                        <span class="text-gray-500">|</span>
+                        <span class="text-xs text-gray-400">Proxy SSL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: ARQUITECTURA -->
+        <section id="arquitectura" class="space-y-6">
+            <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center">
+                    <svg class="h-4 w-4 text-cyber-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white tracking-tight">Arquitectura del Sistema</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Diagrama Interactivo de Flujo de Red -->
+                <div class="lg:col-span-7 bg-dark-900 border border-dark-800 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-radial-gradient from-cyber-cyan/5 via-transparent to-transparent"></div>
+                    <h4 class="text-sm font-semibold text-gray-300 mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyber-cyan animate-pulse"></span>
+                        Diagrama de Operaciones y Encadenamiento de Servicios
+                    </h4>
+
+                    <!-- Flujo Visual Simplificado -->
+                    <div class="space-y-6 relative z-10">
+                        <!-- Host Card -->
+                        <div class="p-4 rounded-xl bg-dark-950 border border-dark-800/80 hover:border-cyber-cyan/40 transition-all">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-mono text-cyber-cyan font-bold uppercase tracking-wider">Windows Host</span>
+                                <span class="text-[10px] text-gray-500">Cliente / Consola Administrativa</span>
+                            </div>
+                            <div class="text-sm font-semibold text-white">Navegador Web / SSH Client (PowerShell, PuTTY)</div>
+                            <div class="mt-2 text-xs text-gray-400">Peticiones HTTPS (<code class="text-cyber-pink">https://proyecto.local</code>) o SSH directos.</div>
+                        </div>
+
+                        <!-- Conector vertical con animación de flujo -->
+                        <div class="flex justify-center my-2">
+                            <div class="flex flex-col items-center">
+                                <div class="w-[2px] h-8 bg-gradient-to-b from-cyber-cyan via-cyber-purple to-cyber-pink relative">
+                                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-cyber-cyan rounded-full animate-bounce"></div>
+                                </div>
+                                <span class="text-[10px] text-gray-500 font-mono my-0.5">Adaptador Puente (Bridge)</span>
+                            </div>
+                        </div>
+
+                        <!-- Ubuntu Server VM -->
+                        <div class="p-6 rounded-2xl bg-dark-950 border border-cyber-purple/30 relative">
+                            <div class="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyber-purple to-transparent"></div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xs font-mono text-cyber-purple font-bold uppercase tracking-wider">Ubuntu VM (Servidor)</span>
+                                <span class="text-[10px] bg-cyber-purple/20 text-cyber-purple px-2 py-0.5 rounded">Aislado / localhost</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- NGINX -->
+                                <div class="p-3 bg-dark-900 border border-dark-800 rounded-lg hover:border-cyber-cyan transition-all">
+                                    <div class="text-xs font-bold text-white mb-1">1. Proxy NGINX</div>
+                                    <div class="text-[10px] text-gray-400">Puertos: <span class="text-cyber-cyan font-semibold">80 / 443</span></div>
+                                    <div class="text-[10px] text-gray-500 mt-1">Recibe, cifra con SSL autofirmado, redirige a puerto 3000.</div>
+                                </div>
+                                <!-- Node API -->
+                                <div class="p-3 bg-dark-900 border border-dark-800 rounded-lg hover:border-cyber-pink transition-all">
+                                    <div class="text-xs font-bold text-white mb-1">2. Node Express API</div>
+                                    <div class="text-[10px] text-gray-400">Puerto: <span class="text-cyber-pink font-semibold">3000</span></div>
+                                    <div class="text-[10px] text-gray-500 mt-1">Atiende rutas, procesa lógica de negocios y consulta BD local.</div>
+                                </div>
+                                <!-- PostgreSQL -->
+                                <div class="p-3 bg-dark-900 border border-dark-800 rounded-lg hover:border-cyber-green transition-all">
+                                    <div class="text-xs font-bold text-white mb-1">3. PostgreSQL</div>
+                                    <div class="text-[10px] text-gray-400">Puerto: <span class="text-cyber-green font-semibold">5432</span></div>
+                                    <div class="text-[10px] text-gray-500 mt-1">Límite a <code class="text-gray-300">127.0.0.1</code>. No expuesto a la red externa.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalle de Puertos y Componentes -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-dark-900 border border-dark-800 rounded-2xl p-6">
+                        <h4 class="text-sm font-semibold text-white mb-4 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyber-purple"></span>
+                            Distribución de Servicios y Puertos
+                        </h4>
+                        <div class="divide-y divide-dark-800">
+                            <div class="py-3 flex justify-between items-center">
+                                <div class="space-y-0.5">
+                                    <div class="text-xs font-bold text-gray-200">NGINX (HTTP)</div>
+                                    <div class="text-[10px] text-gray-400">Redirección automática 301</div>
+                                </div>
+                                <span class="px-2 py-1 bg-dark-800 border border-dark-700 text-cyber-cyan font-mono text-xs rounded">P: 80</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center">
+                                <div class="space-y-0.5">
+                                    <div class="text-xs font-bold text-gray-200">NGINX (HTTPS / SSL)</div>
+                                    <div class="text-[10px] text-gray-400">Proxy inverso seguro a Node.js</div>
+                                </div>
+                                <span class="px-2 py-1 bg-dark-800 border border-dark-700 text-cyber-purple font-mono text-xs rounded">P: 443</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center">
+                                <div class="space-y-0.5">
+                                    <div class="text-xs font-bold text-gray-200">Node.js API (Express)</div>
+                                    <div class="text-[10px] text-gray-400">Servicio de datos backend local</div>
+                                </div>
+                                <span class="px-2 py-1 bg-dark-800 border border-dark-700 text-cyber-pink font-mono text-xs rounded">P: 3000</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center">
+                                <div class="space-y-0.5">
+                                    <div class="text-xs font-bold text-gray-200">PostgreSQL Database</div>
+                                    <div class="text-[10px] text-gray-400">Seguridad: Escucha exclusiva localhost</div>
+                                </div>
+                                <span class="px-2 py-1 bg-dark-800 border border-dark-700 text-cyber-green font-mono text-xs rounded">P: 5432</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nota de advertencia de red -->
+                    <div class="p-5 rounded-xl bg-cyber-pink/5 border border-cyber-pink/20 space-y-2">
+                        <div class="flex items-center gap-2 text-cyber-pink font-semibold text-sm">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            Directiva de Seguridad Crítica
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            <strong>PostgreSQL</strong> debe estar blindado para no aceptar conexiones IP externas. La única vía autorizada de administración desde el Host es canalizar comandos a través de un <strong class="text-white">Túnel SSH</strong> o ejecutando <code class="text-cyber-cyan">psql</code> directamente dentro de la consola del servidor de la VM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: REQUISITOS TÉCNICOS Y REPOSITORIOS -->
+        <section id="requisitos" class="space-y-6">
+            <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded-lg bg-cyber-purple/10 border border-cyber-purple/20 flex items-center justify-center">
+                    <svg class="h-4 w-4 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white tracking-tight">Requisitos Técnicos Comunes</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Tabla de requisitos + Configuración DB -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="bg-dark-900 border border-dark-800 rounded-2xl p-6">
+                        <h4 class="text-sm font-semibold text-white mb-4">Parámetros del Entorno de Desarrollo</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-dark-800 text-gray-400 font-semibold">
+                                        <th class="pb-2">Componente</th>
+                                        <th class="pb-2">Requisito Obligatorio</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-dark-800 text-gray-300">
+                                    <tr>
+                                        <td class="py-3 font-semibold text-white">Entorno Backend</td>
+                                        <td class="py-3">Node.js con ES Modules (<code class="text-cyber-cyan">"type": "module"</code>)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold text-white">Framework Express</td>
+                                        <td class="py-3">Instalación y ruteo semántico REST API</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold text-white">Controlador de BD</td>
+                                        <td class="py-3">Módulo de conexión <code class="text-cyber-pink">pg</code> (node-postgres)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold text-white">Instalación PostgreSQL</td>
+                                        <td class="py-3 font-bold text-cyber-green">PostgreSQL Global Development Group (PGDG) ≥ v18</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold text-white">Instalación NGINX</td>
+                                        <td class="py-3 font-bold text-cyber-purple">Servidores Oficiales nginx.org ≥ v1.30.x</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold text-white">Proxy Inverso</td>
+                                        <td class="py-3">Redirección forzada puerto 80 a 443 HTTPS</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Configuración BD de Ejemplo -->
+                    <div class="bg-dark-900 border border-dark-800 rounded-2xl p-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h4 class="text-sm font-semibold text-white">Estructura del Pool de Conexión (<code class="text-cyber-cyan">config/database.js</code>)</h4>
+                            <button onclick="copiarCodigo('codigoDb', this)" class="text-xs text-cyber-cyan hover:text-white bg-cyber-cyan/10 hover:bg-cyber-cyan/30 px-3 py-1 rounded-lg border border-cyber-cyan/20 transition-all">
+                                Copiar
+                            </button>
+                        </div>
+                        <pre id="codigoDb" class="bg-dark-950 p-4 rounded-xl border border-dark-800 text-xs font-mono text-cyan-300 overflow-x-auto leading-relaxed">
+import pg from 'pg';
+const { Pool } = pg;
+
+const pool = new Pool({
+  host: 'localhost',
+  port: 5432,
+  database: 'nombre_proyecto_db',
+  user: 'nombre_estudiante',
+  password: 'nombre.123',
+});
+
+export default pool;</pre>
+                    </div>
+                </div>
+
+                <!-- Consola Interactiva de Comandos -->
+                <div class="lg:col-span-6 bg-dark-900 border border-dark-800 rounded-2xl overflow-hidden shadow-2xl">
+                    <!-- Header Consola -->
+                    <div class="bg-dark-950 px-4 py-3 border-b border-dark-800 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                            <span class="text-xs font-mono text-gray-400 ml-2">estudiante@ubuntu-server:~</span>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-cyber-cyan font-mono">SSH TERMINAL</span>
+                    </div>
+
+                    <!-- Cuerpo Consola -->
+                    <div class="p-5 space-y-6 font-mono text-xs text-gray-300 leading-relaxed bg-dark-950/50">
+                        
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400"># 1. Monitorear estados de servicios activos</span>
+                                <button onclick="copiarComando('sudo systemctl status nginx postgresql', this)" class="text-[10px] text-cyber-purple hover:underline bg-cyber-purple/10 px-2 py-0.5 rounded">Copiar</button>
+                            </div>
+                            <div class="p-2 bg-dark-950 border border-dark-800 rounded text-green-400">
+                                $ sudo systemctl status nginx postgresql
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400"># 2. Auditar puertos de escucha en el servidor</span>
+                                <button onclick="copiarComando('sudo ss -tulpn | grep -E \'(80|443|3000|5432)\'', this)" class="text-[10px] text-cyber-purple hover:underline bg-cyber-purple/10 px-2 py-0.5 rounded">Copiar</button>
+                            </div>
+                            <div class="p-2 bg-dark-950 border border-dark-800 rounded text-green-400">
+                                $ sudo ss -tulpn | grep -E '(80|443|3000|5432)'
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400"># 3. Validar sintaxis y configuración de NGINX</span>
+                                <button onclick="copiarComando('sudo nginx -t', this)" class="text-[10px] text-cyber-purple hover:underline bg-cyber-purple/10 px-2 py-0.5 rounded">Copiar</button>
+                            </div>
+                            <div class="p-2 bg-dark-950 border border-dark-800 rounded text-green-400">
+                                $ sudo nginx -t
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400"># 4. Probar API localmente con curl</span>
+                                <button onclick="copiarComando('curl http://localhost:3000/', this)" class="text-[10px] text-cyber-purple hover:underline bg-cyber-purple/10 px-2 py-0.5 rounded">Copiar</button>
+                            </div>
+                            <div class="p-2 bg-dark-950 border border-dark-800 rounded text-green-400">
+                                $ curl http://localhost:3000/
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400"># 5. Probar llamada HTTPS (Ignorando firma de certificado)</span>
+                                <button onclick="copiarComando('curl -k https://proyecto.local/', this)" class="text-[10px] text-cyber-purple hover:underline bg-cyber-purple/10 px-2 py-0.5 rounded">Copiar</button>
+                            </div>
+                            <div class="p-2 bg-dark-950 border border-dark-800 rounded text-green-400">
+                                $ curl -k https://proyecto.local/
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: BUSCADOR Y LISTADO DE PROYECTOS -->
+        <section id="proyectos" class="space-y-8">
+            
+            <!-- Encabezado + Controles -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-4 border-b border-dark-800">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-3">
+                        <div class="h-8 w-8 rounded-lg bg-cyber-pink/10 border border-cyber-pink/20 flex items-center justify-center">
+                            <svg class="h-4 w-4 text-cyber-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white tracking-tight">Catálogo de Proyectos</h3>
+                    </div>
+                    <p class="text-xs text-gray-400">Busca, filtra y selecciona el escenario ideal para tu desarrollo.</p>
+                </div>
+
+                <!-- Buscador Dinámico -->
+                <div class="w-full lg:w-96 relative">
+                    <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-gray-500">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input type="text" id="buscadorProyectos" oninput="filtrarProyectos()" placeholder="Buscar por título, tablas o endpoints..." class="w-full bg-dark-900 border border-dark-800 rounded-xl py-2 pl-9 pr-4 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-cyber-purple focus:ring-1 focus:ring-cyber-purple transition-all">
+                </div>
+            </div>
+
+            <!-- Botones de Filtrado de Categoría -->
+            <div class="flex flex-wrap gap-2" id="contenedorFiltros">
+                <button onclick="seleccionarCategoria('todas')" class="filtro-btn px-4 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 bg-cyber-purple/20 border-cyber-purple text-white shadow-neon-purple" data-cat="todas">
+                    Todos los Proyectos
+                </button>
+                <button onclick="seleccionarCategoria('gestion')" class="filtro-btn px-4 py-2 rounded-xl text-xs font-semibold border border-dark-800 text-gray-400 bg-dark-900 hover:text-white hover:border-cyber-cyan transition-all duration-200" data-cat="gestion">
+                    Gestión y Negocio
+                </button>
+                <button onclick="seleccionarCategoria('ecommerce')" class="filtro-btn px-4 py-2 rounded-xl text-xs font-semibold border border-dark-800 text-gray-400 bg-dark-900 hover:text-white hover:border-cyber-pink transition-all duration-200" data-cat="ecommerce">
+                    E-Commerce y Ventas
+                </button>
+                <button onclick="seleccionarCategoria('social')" class="filtro-btn px-4 py-2 rounded-xl text-xs font-semibold border border-dark-800 text-gray-400 bg-dark-900 hover:text-white hover:border-cyber-cyan transition-all duration-200" data-cat="social">
+                    Social e Información
+                </button>
+                <button onclick="seleccionarCategoria('reservas')" class="filtro-btn px-4 py-2 rounded-xl text-xs font-semibold border border-dark-800 text-gray-400 bg-dark-900 hover:text-white hover:border-cyber-pink transition-all duration-200" data-cat="reservas">
+                    Servicios de Reservas
+                </button>
+            </div>
+
+            <!-- Grid de Tarjetas de Proyectos (15 Proyectos) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gridProyectos">
+                <!-- Los proyectos se inyectan con JavaScript para mantener un control absoluto e interactivo del buscador -->
+            </div>
+            
+            <div id="sinResultados" class="hidden text-center py-12 text-gray-500 text-sm">
+                No se encontraron proyectos con el criterio ingresado. Intenta con otra palabra clave.
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN 4: ENTREGABLES Y RÚBRICA INTERACTIVA -->
+        <section id="evaluacion" class="space-y-8">
+            <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded-lg bg-cyber-green/10 border border-cyber-green/20 flex items-center justify-center">
+                    <svg class="h-4 w-4 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white tracking-tight">Evaluación y Rúbrica Interactiva</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Estructura del Informe Requerido -->
+                <div class="lg:col-span-5 bg-dark-900 border border-dark-800 rounded-2xl p-6 space-y-6">
+                    <h4 class="text-base font-bold text-white">Estructura del Informe Técnico</h4>
+                    <p class="text-xs text-gray-400">Los estudiantes deben documentar todo el proceso en formato PDF o Markdown.</p>
+                    
+                    <div class="space-y-4 text-xs">
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 flex items-center justify-center text-[10px] text-cyber-cyan font-bold font-mono">01</span>
+                            <div>
+                                <h5 class="font-bold text-gray-200">Arquitectura del Sistema</h5>
+                                <p class="text-gray-400">Diagrama conceptual del flujo cliente → NGINX → API → Postgres. Versiones exactas instaladas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyber-purple/10 border border-cyber-purple/30 flex items-center justify-center text-[10px] text-cyber-purple font-bold font-mono">02</span>
+                            <div>
+                                <h5 class="font-bold text-gray-200">Implementación de BD</h5>
+                                <p class="text-gray-400">Modelo Entidad-Relación explícito y scripts SQL reproducibles de tablas y constraints.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyber-pink/10 border border-cyber-pink/30 flex items-center justify-center text-[10px] text-cyber-pink font-bold font-mono">03</span>
+                            <div>
+                                <h5 class="font-bold text-gray-200">Código de la API REST</h5>
+                                <p class="text-gray-400">Demostración estructurada del ruteo Express y respuestas JSON de los endpoints.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyber-yellow/10 border border-cyber-yellow/30 flex items-center justify-center text-[10px] text-cyber-yellow font-bold font-mono">04</span>
+                            <div>
+                                <h5 class="font-bold text-gray-200">Seguridad y NGINX</h5>
+                                <p class="text-gray-400">Server block configurado, generación de certificados SSL y protección del puerto PostgreSQL.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-cyber-green/10 border border-cyber-green/30 flex items-center justify-center text-[10px] text-cyber-green font-bold font-mono">05</span>
+                            <div>
+                                <h5 class="font-bold text-gray-200">Bitácora de Pruebas</h5>
+                                <p class="text-gray-400">Comprobación con capturas o outputs de las llamadas API vía curl (tanto HTTP como HTTPS).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora Dinámica de Puntuación -->
+                <div class="lg:col-span-7 bg-dark-900 border border-dark-800 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-radial-gradient from-cyber-green/5 via-transparent to-transparent"></div>
+                    
+                    <div class="flex justify-between items-center mb-6">
+                        <h4 class="text-base font-bold text-white">Calculadora / Simulador de Calificación</h4>
+                        <span class="text-xs bg-cyber-green/20 text-cyber-green px-3 py-1 rounded-full font-bold">Máx. 100 Puntos</span>
+                    </div>
+
+                    <!-- Lista de Criterios interactivos -->
+                    <div class="space-y-4 text-xs relative z-10" id="calculadoraRubrica">
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-950 border border-dark-850 hover:border-dark-700 transition-all">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" data-puntos="15" checked onchange="calcularNota()" class="w-4 h-4 rounded text-cyber-green bg-dark-900 border-dark-800 focus:ring-cyber-green focus:ring-opacity-25 focus:ring-2 focus:ring-offset-0 focus:outline-none">
+                                <span class="text-gray-300">Arquitectura de sistemas bien detallada</span>
+                            </label>
+                            <span class="font-mono text-cyber-cyan font-bold">+15 pts</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-950 border border-dark-850 hover:border-dark-700 transition-all">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" data-puntos="15" checked onchange="calcularNota()" class="w-4 h-4 rounded text-cyber-green bg-dark-900 border-dark-800 focus:ring-cyber-green focus:ring-opacity-25 focus:ring-2 focus:ring-offset-0 focus:outline-none">
+                                <span class="text-gray-300">Implementación correcta de Base de Datos PostgreSQL</span>
+                            </label>
+                            <span class="font-mono text-cyber-cyan font-bold">+15 pts</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-950 border border-dark-850 hover:border-dark-700 transition-all">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" data-puntos="20" checked onchange="calcularNota()" class="w-4 h-4 rounded text-cyber-green bg-dark-900 border-dark-800 focus:ring-cyber-green focus:ring-opacity-25 focus:ring-2 focus:ring-offset-0 focus:outline-none">
+                                <span class="text-gray-300">API REST completamente funcional y semántica</span>
+                            </label>
+                            <span class="font-mono text-cyber-cyan font-bold">+20 pts</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-950 border border-dark-850 hover:border-dark-700 transition-all">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" data-puntos="15" checked onchange="calcularNota()" class="w-4 h-4 rounded text-cyber-green bg-dark-900 border-dark-800 focus:ring-cyber-green focus:ring-opacity-25 focus:ring-2 focus:ring-offset-0 focus:outline-none">
+                                <span class="text-gray-300">Configuración correcta de NGINX como Proxy Inverso</span>
+                            </label>
+                            <span class="font-mono text-cyber-cyan font-bold">+15 pts</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-950 border border-dark-850 hover:border-dark-700 transition-all">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" data-puntos="10" checked onchange="calcularNota()" class="w-4 h-4 rounded text-cyber-green bg-dark-900 border-dark-800 focus:ring-cyber-green focus:ring-opacity-25 focus:ring-2 focus:ring-offset-0 focus:outline-none">
+                                <span class="text-gray-300">Certificados SSL generados e implementados en HTTPS</span>
+                            </label>
+                            <span class="font-mono text-cyber-cyan font-bold">+10 pts</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-950 border border-dark-850 hover:border-dark-700 transition-all">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" data-puntos="15" checked onchange="calcularNota()" class="w-4 h-4 rounded text-cyber-green bg-dark-900 border-dark-800 focus:ring-cyber-green focus:ring-opacity-25 focus:ring-2 focus:ring-offset-0 focus:outline-none">
+                                <span class="text-gray-300">Claridad, redacción y presentación formal del informe</span>
+                            </label>
+                            <span class="font-mono text-cyber-cyan font-bold">+15 pts</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-950 border border-dark-850 hover:border-dark-700 transition-all">
+                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" data-puntos="10" checked onchange="calcularNota()" class="w-4 h-4 rounded text-cyber-green bg-dark-900 border-dark-800 focus:ring-cyber-green focus:ring-opacity-25 focus:ring-2 focus:ring-offset-0 focus:outline-none">
+                                <span class="text-gray-300">Presentación oral y defensa técnica del proyecto</span>
+                            </label>
+                            <span class="font-mono text-cyber-cyan font-bold">+10 pts</span>
+                        </div>
+                    </div>
+
+                    <!-- Puntaje Total Obtenido -->
+                    <div class="mt-8 pt-6 border-t border-dark-800 flex justify-between items-center relative z-10">
+                        <div>
+                            <div class="text-xs text-gray-400">Calificación Estimada</div>
+                            <div class="text-[10px] text-gray-500">Nota mínima de aprobación: 60 Puntos</div>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold font-mono text-cyber-green" id="totalPuntos">100</span>
+                            <span class="text-sm font-mono text-gray-500">/ 100 Ptos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="pt-8 border-t border-dark-800 text-center text-xs text-gray-500">
+            <p>Guía de Proyectos — Administración de Servicios Web | Generada con estándares modernos para facilitación académica.</p>
+        </footer>
+
+    </main>
+
+    <!-- Base de datos de proyectos inyectada vía JS -->
+    <script>
+        const databaseProyectos = [
+            {
+                id: 1,
+                titulo: "Proyecto 1 — Sistema de Gestión de Tareas (Task Manager)",
+                categoria: "gestion",
+                descripcion: "Aplicación para gestionar tareas personales o de equipo con funcionalidades de creación, asignación de prioridades, estados y fechas de vencimiento.",
+                tablas: [
+                    { nombre: "usuarios", campos: "id (PK), nombre, email (único), password, fecha_registro" },
+                    { nombre: "tareas", campos: "id (PK), usuario_id (FK), titulo, descripcion, prioridad (baja/media/alta), estado (pendiente/en_progreso/completada), fecha_vencimiento, fecha_creacion" },
+                    { nombre: "categorias", campos: "id (PK), nombre, color, usuario_id (FK)" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/usuarios", desc: "Listar todos los usuarios" },
+                    { metodo: "POST", ruta: "/usuarios", desc: "Crear nuevo usuario" },
+                    { metodo: "GET", ruta: "/tareas", desc: "Listar todas las tareas del usuario" },
+                    { metodo: "POST", ruta: "/tareas", desc: "Crear nueva tarea" },
+                    { metodo: "PUT", ruta: "/tareas/:id", desc: "Actualizar tarea" },
+                    { metodo: "DELETE", ruta: "/tareas/:id", desc: "Eliminar tarea" },
+                    { metodo: "GET", ruta: "/tareas/:usuario_id", desc: "Listar tareas por usuario" },
+                    { metodo: "GET", ruta: "/categorias", desc: "Listar categorías" }
+                ]
+            },
+            {
+                id: 2,
+                titulo: "Proyecto 2 — Tienda Virtual (E-Commerce)",
+                categoria: "ecommerce",
+                descripcion: "Plataforma de comercio electrónico con catálogo de productos, carrito de compras, gestión de pedidos y control de inventario.",
+                tablas: [
+                    { nombre: "usuarios", campos: "id (PK), nombre, email (único), password, direccion, telefono" },
+                    { nombre: "productos", campos: "id (PK), nombre, descripcion, precio, stock, categoria_id (FK), imagen_url" },
+                    { nombre: "categorias", campos: "id (PK), nombre, descripcion" },
+                    { nombre: "pedidos", campos: "id (PK), usuario_id (FK), total, estado (pendiente/enviado/entregado), fecha_pedido" },
+                    { nombre: "detalles_pedido", campos: "id (PK), pedido_id (FK), producto_id (FK), cantidad, precio_unitario" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/productos", desc: "Listar productos disponibles" },
+                    { metodo: "GET", ruta: "/productos/:id", desc: "Ver detalle de producto" },
+                    { metodo: "POST", ruta: "/productos", desc: "Agregar producto (admin)" },
+                    { metodo: "PUT", ruta: "/productos/:id", desc: "Actualizar stock" },
+                    { metodo: "GET", ruta: "/categorias", desc: "Listar categorías" },
+                    { metodo: "POST", ruta: "/pedidos", desc: "Crear nuevo pedido" },
+                    { metodo: "GET", ruta: "/pedidos/:usuario_id", desc: "Ver pedidos del usuario" },
+                    { metodo: "GET", ruta: "/pedidos/:id/detalles", desc: "Ver detalles del pedido" }
+                ]
+            },
+            {
+                id: 3,
+                titulo: "Proyecto 3 — Sistema de Blog con Comentarios",
+                categoria: "social",
+                descripcion: "Plataforma de blogging donde los usuarios pueden publicar artículos, categorizarlos y permitir comentarios de otros usuarios.",
+                tablas: [
+                    { nombre: "usuarios", campos: "id (PK), nombre, email (único), password, biografia, avatar_url" },
+                    { nombre: "articulos", campos: "id (PK), usuario_id (FK), titulo, contenido, categoria_id (FK), etiquetas, fecha_publicacion, visitas" },
+                    { nombre: "categorias", campos: "id (PK), nombre, descripcion" },
+                    { nombre: "comentarios", campos: "id (PK), articulo_id (FK), usuario_id (FK), contenido, fecha_comentario, padre_id (FK, nullable)" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/articulos", desc: "Listar artículos recientes" },
+                    { metodo: "GET", ruta: "/articulos/:id", desc: "Ver artículo completo" },
+                    { metodo: "POST", ruta: "/articulos", desc: "Publicar artículo" },
+                    { metodo: "PUT", ruta: "/articulos/:id", desc: "Editar artículo" },
+                    { metodo: "DELETE", ruta: "/articulos/:id", desc: "Eliminar artículo" },
+                    { metodo: "GET", ruta: "/articulos/categoria/:categoria", desc: "Artículos por categoría" },
+                    { metodo: "POST", ruta: "/comentarios", desc: "Agregar comentario" },
+                    { metodo: "GET", ruta: "/comentarios/:articulo_id", desc: "Comentarios de artículo" }
+                ]
+            },
+            {
+                id: 4,
+                titulo: "Proyecto 4 — Gestión de Biblioteca",
+                categoria: "gestion",
+                descripcion: "Sistema para gestionar préstamos de libros, reservas, inventario bibliotecario y control de usuarios.",
+                tablas: [
+                    { nombre: "usuarios", campos: "id (PK), nombre, email (único), password, telefono, membresia_activa" },
+                    { nombre: "libros", campos: "id (PK), titulo, isbn (único), autor, editorial, anio_publicacion, stock, disponible" },
+                    { nombre: "autores", campos: "id (PK), nombre, nacionalidad, biografia" },
+                    { nombre: "prestamos", campos: "id (PK), libro_id (FK), usuario_id (FK), fecha_prestamo, fecha_devolucion, fecha_devuelta, estado (activo/devuelto/atrasado)" },
+                    { nombre: "reservas", campos: "id (PK), libro_id (FK), usuario_id (FK), fecha_reserva, fecha_vencimiento, estado (activa/cumplida/cancelada)" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/libros", desc: "Listar libros disponibles" },
+                    { metodo: "GET", ruta: "/libros/:id", desc: "Ver detalle del libro" },
+                    { metodo: "POST", ruta: "/libros", desc: "Agregar libro" },
+                    { metodo: "POST", ruta: "/prestamos", desc: "Registrar préstamo" },
+                    { metodo: "GET", ruta: "/prestamos/:usuario_id", desc: "Historial de préstamos" },
+                    { metodo: "POST", ruta: "/reservas", desc: "Crear reserva" },
+                    { metodo: "GET", ruta: "/reservas/:usuario_id", desc: "Ver reservas activas" },
+                    { metodo: "PUT", ruta: "/prestamos/:id/devolver", desc: "Registrar devolución" }
+                ]
+            },
+            {
+                id: 5,
+                titulo: "Proyecto 5 — Sistema de Reservas de Hoteles",
+                categoria: "reservas",
+                descripcion: "Plataforma para gestionar reservas de habitaciones de hotel, check-in/check-out y facturación.",
+                tablas: [
+                    { nombre: "huespedes", campos: "id (PK), nombre, email, telefono, documento, tipo_documento" },
+                    { nombre: "habitaciones", campos: "id (PK), numero, tipo (individual/doble/suite), precio_noche, capacidad, piso, estado (disponible/ocupada/mantenimiento)" },
+                    { nombre: "reservas", campos: "id (PK), huesped_id (FK), habitacion_id (FK), fecha_entrada, fecha_salida, precio_total, estado (confirmada/pendiente/cancelada), fecha_reserva" },
+                    { nombre: "facturas", campos: "id (PK), reserva_id (FK), monto, iva, total, fecha_emision, estado (pagada/pendiente)" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/habitaciones", desc: "Listar habitaciones disponibles" },
+                    { metodo: "GET", ruta: "/habitaciones/disponibles", desc: "Habitaciones libres en rango de fechas" },
+                    { metodo: "POST", ruta: "/reservas", desc: "Crear reserva" },
+                    { metodo: "GET", ruta: "/reservas/:id", desc: "Ver detalles de reserva" },
+                    { metodo: "PUT", ruta: "/reservas/:id/cancelar", desc: "Cancelar reserva" },
+                    { metodo: "POST", ruta: "/facturas", desc: "Generar factura" },
+                    { metodo: "GET", ruta: "/facturas/:reserva_id", desc: "Ver factura de reserva" }
+                ]
+            },
+            {
+                id: 6,
+                titulo: "Proyecto 6 — Gestión de Empleados (HR)",
+                categoria: "gestion",
+                descripcion: "Sistema de recursos humanos para gestionar empleados, departamentos, puestos, nóminas y reportes laborales.",
+                tablas: [
+                    { nombre: "empleados", campos: "id (PK), nombre, email (único), cedula, telefono, direccion, fecha_contratacion, departamento_id (FK), puesto_id (FK), estado (activo/inactivo)" },
+                    { nombre: "departamentos", campos: "id (PK), nombre, descripcion, presupuesto" },
+                    { nombre: "puestos", campos: "id (PK), nombre, salario_min, salario_max, departamento_id (FK), descripcion" },
+                    { nombre: "nomina", campos: "id (PK), empleado_id (FK), mes, ano, dias_trabajados, bono, deducciones, salario_neto, fecha_pago" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/empleados", desc: "Listar empleados activos" },
+                    { metodo: "POST", ruta: "/empleados", desc: "Agregar empleado" },
+                    { metodo: "GET", ruta: "/empleados/:id", desc: "Ver detalles del empleado" },
+                    { metodo: "PUT", ruta: "/empleados/:id", desc: "Actualizar información" },
+                    { metodo: "GET", ruta: "/departamentos", desc: "Listar departamentos" },
+                    { metodo: "POST", ruta: "/departamentos", desc: "Crear departamento" },
+                    { metodo: "GET", ruta: "/puestos", desc: "Listar puestos" },
+                    { metodo: "GET", ruta: "/nomina/:empleado_id", desc: "Ver nómina del empleado" },
+                    { metodo: "GET", ruta: "/nomina/mes/:mes/:ano", desc: "Nómina del mes" }
+                ]
+            },
+            {
+                id: 7,
+                titulo: "Proyecto 7 — Sistema de Inventario",
+                categoria: "gestion",
+                descripcion: "Control de inventario de productos con categorías, alertas de stock mínimo, movimientos y generación de reportes.",
+                tablas: [
+                    { nombre: "productos", campos: "id (PK), nombre, sku (único), descripcion, categoria_id (FK), stock_actual, stock_minimo, precio_unitario, ubicacion" },
+                    { nombre: "categorias", campos: "id (PK), nombre, descripcion" },
+                    { nombre: "movimientos", campos: "id (PK), producto_id (FK), tipo (entrada/salida), cantidad, motivo, fecha_movimiento, usuario_id (FK)" },
+                    { nombre: "usuarios", campos: "id (PK), nombre, email, password, rol" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/productos", desc: "Listar productos" },
+                    { metodo: "GET", ruta: "/productos/:id", desc: "Ver producto" },
+                    { metodo: "POST", ruta: "/productos", desc: "Agregar producto" },
+                    { metodo: "PUT", ruta: "/productos/:id", desc: "Actualizar producto" },
+                    { metodo: "GET", ruta: "/productos/stock-bajo", desc: "Productos con stock bajo mínimo" },
+                    { metodo: "POST", ruta: "/movimientos", desc: "Registrar movimiento (entrada/salida)" },
+                    { metodo: "GET", ruta: "/movimientos/:producto_id", desc: "Historial de movimientos" },
+                    { metodo: "GET", ruta: "/categorias", desc: "Listar categorías" }
+                ]
+            },
+            {
+                id: 8,
+                titulo: "Proyecto 8 — Pedidos de Restaurante",
+                categoria: "ecommerce",
+                descripcion: "Sistema de pedidos para restaurantes con menú digital, gestión de mesas, estado de pedidos en cocina y facturación.",
+                tablas: [
+                    { nombre: "mesas", campos: "id (PK), numero, capacidad, estado (disponible/ocupada)" },
+                    { nombre: "menu", campos: "id (PK), nombre, descripcion, precio, categoria (entrante/plato/postre/bebida), disponible" },
+                    { nombre: "pedidos", campos: "id (PK), mesa_id (FK), estado (pendiente/en_preparacion/listo/entregado), total, fecha_pedido" },
+                    { nombre: "detalles_pedido", campos: "id (PK), pedido_id (FK), menu_id (FK), cantidad, precio_unitario, notas" },
+                    { nombre: "cuentas", campos: "id (PK), pedido_id (FK), monto, propina, total, fecha_pago, metodo_pago (efectivo/tarjeta)" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/menu", desc: "Ver menú completo" },
+                    { metodo: "GET", ruta: "/menu/:categoria", desc: "Menú por categoría" },
+                    { metodo: "POST", ruta: "/pedidos", desc: "Crear pedido" },
+                    { metodo: "GET", ruta: "/pedidos/:mesa_id", desc: "Pedidos de mesa" },
+                    { metodo: "PUT", ruta: "/pedidos/:id/estado", desc: "Actualizar estado del pedido" },
+                    { metodo: "PUT", ruta: "/pedidos/:id/cerrar", desc: "Cerrar cuenta" },
+                    { metodo: "GET", ruta: "/mesas", desc: "Estado de mesas" },
+                    { metodo: "POST", ruta: "/mesas/:id/ocupar", desc: "Ocupar mesa" }
+                ]
+            },
+            {
+                id: 9,
+                titulo: "Proyecto 9 — Sistema de Citas Médicas",
+                categoria: "reservas",
+                descripcion: "Plataforma de gestión de citas médicas con doctores, especialidades, pacientes y historial médico.",
+                tablas: [
+                    { nombre: "pacientes", campos: "id (PK), nombre, email, telefono, fecha_nacimiento, sangre, alergias, estado" },
+                    { nombre: "doctores", campos: "id (PK), nombre, especialidad_id (FK), telefono, email, horario_atencion" },
+                    { nombre: "especialidades", campos: "id (PK), nombre, descripcion" },
+                    { nombre: "citas", campos: "id (PK), paciente_id (FK), doctor_id (FK), fecha_cita, hora, motivo, estado (pendiente/confirmada/cancelada/atendida), notes" },
+                    { nombre: "historial", campos: "id (PK), paciente_id (FK), doctor_id (FK), diagnostico, tratamiento, fecha_atencion" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/doctores", desc: "Listar doctores" },
+                    { metodo: "GET", ruta: "/doctores/:especialidad", desc: "Doctores por especialidad" },
+                    { metodo: "POST", ruta: "/citas", desc: "Agendar cita" },
+                    { metodo: "GET", ruta: "/citas/:paciente_id", desc: "Citas del paciente" },
+                    { metodo: "GET", ruta: "/citas/:doctor_id", desc: "Citas del doctor" },
+                    { metodo: "PUT", ruta: "/citas/:id/cancelar", desc: "Cancelar cita" },
+                    { metodo: "PUT", ruta: "/citas/:id/atender", desc: "Atender cita" },
+                    { metodo: "POST", ruta: "/historial", desc: "Agregar al historial" }
+                ]
+            },
+            {
+                id: 10,
+                titulo: "Proyecto 10 — Plataforma de Cursos Online",
+                categoria: "social",
+                descripcion: "Sistema de gestión de cursos online con inscripciones, lecciones, progreso de estudiantes y evaluaciones.",
+                tablas: [
+                    { nombre: "estudiantes", campos: "id (PK), nombre, email, password, fecha_registro" },
+                    { nombre: "cursos", campos: "id (PK), titulo, descripcion, instructor, duracion_horas, nivel (basico/intermedio/avanzado), precio, publicado" },
+                    { nombre: "lecciones", campos: "id (PK), curso_id (FK), titulo, contenido, orden, video_url" },
+                    { nombre: "inscripciones", campos: "id (PK), estudiante_id (FK), curso_id (FK), fecha_inscripcion, progreso, completado" },
+                    { nombre: "evaluaciones", campos: "id (PK), curso_id (FK), titulo, preguntas_json, puntaje_maximo" },
+                    { nombre: "intentos", campos: "id (PK), evaluacion_id (FK), estudiante_id (FK), respuestas_json, puntaje, fecha_intento" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/cursos", desc: "Listar cursos disponibles" },
+                    { metodo: "GET", ruta: "/cursos/:id", desc: "Ver detalles del curso" },
+                    { metodo: "GET", ruta: "/cursos/:id/lecciones", desc: "Lecciones del curso" },
+                    { metodo: "POST", ruta: "/inscripciones", desc: "Inscribir estudiante" },
+                    { metodo: "GET", ruta: "/inscripciones/:estudiante_id", desc: "Cursos del estudiante" },
+                    { metodo: "PUT", ruta: "/inscripciones/:id/progreso", desc: "Actualizar progreso" },
+                    { metodo: "POST", ruta: "/evaluaciones", desc: "Presentar evaluación" },
+                    { metodo: "GET", ruta: "/intentos/:estudiante_id/evaluacion/:evaluacion_id", desc: "Ver intentos" }
+                ]
+            },
+            {
+                id: 11,
+                titulo: "Proyecto 11 — Gestión de Eventos",
+                categoria: "reservas",
+                descripcion: "Plataforma para crear eventos, gestionar inscripciones, vender entradas y controlar asistencia.",
+                tablas: [
+                    { nombre: "usuarios", campos: "id (PK), nombre, email, password" },
+                    { nombre: "eventos", campos: "id (PK), titulo, descripcion, fecha_evento, hora, lugar, capacidad, precio_entrada, estado (activo/cancelado/finalizado)" },
+                    { nombre: "entradas", campos: "id (PK), evento_id (FK), usuario_id (FK), codigo_entrada, precio_pagado, fecha_compra, estado (valida/usada/cancelada)" },
+                    { nombre: "asistencia", campos: "id (PK), entrada_id (FK), hora_entrada, verificada" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/eventos", desc: "Listar eventos activos" },
+                    { metodo: "GET", ruta: "/eventos/:id", desc: "Ver detalles del evento" },
+                    { metodo: "POST", ruta: "/eventos", desc: "Crear evento" },
+                    { metodo: "POST", ruta: "/entradas", desc: "Comprar entrada" },
+                    { metodo: "GET", ruta: "/entradas/:usuario_id", desc: "Entradas compradas" },
+                    { metodo: "POST", ruta: "/asistencia/registrar", desc: "Registrar asistencia" },
+                    { metodo: "GET", ruta: "/asistencia/:evento_id", desc: "Lista de asistencia" },
+                    { metodo: "GET", ruta: "/eventos/:id/disponibles", desc: "Entradas disponibles" }
+                ]
+            },
+            {
+                id: 12,
+                titulo: "Proyecto 12 — Sistema de Encuestas",
+                categoria: "social",
+                descripcion: "Plataforma para crear encuestas, definir preguntas, recoger respuestas anónimas y generar reportes estadísticos.",
+                tablas: [
+                    { nombre: "encuestas", campos: "id (PK), titulo, descripcion, fecha_creacion, fecha_cierre, estado (activa/cerrada), publica" },
+                    { nombre: "preguntas", campos: "id (PK), encuesta_id (FK), texto, tipo (multiple/abierta/escala), opciones_json, obligatorio" },
+                    { nombre: "respuestas", campos: "id (PK), pregunta_id (FK), respuesta_texto, respuesta_opcion, fecha_respuesta" },
+                    { nombre: "estadisticas", campos: "id (PK), pregunta_id (FK), tipo_respuesta, cantidad" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/encuestas", desc: "Listar encuestas activas" },
+                    { metodo: "GET", ruta: "/encuestas/:id", desc: "Ver encuesta con preguntas" },
+                    { metodo: "POST", ruta: "/encuestas", desc: "Crear encuesta" },
+                    { metodo: "POST", ruta: "/preguntas", desc: "Agregar pregunta" },
+                    { metodo: "POST", ruta: "/respuestas", desc: "Enviar respuesta" },
+                    { metodo: "GET", ruta: "/respuestas/:encuesta_id", desc: "Ver respuestas de encuesta" },
+                    { metodo: "GET", ruta: "/estadisticas/:encuesta_id", desc: "Estadísticas de la encuesta" },
+                    { metodo: "GET", ruta: "/estadisticas/:pregunta_id", desc: "Stats por pregunta" }
+                ]
+            },
+            {
+                id: 13,
+                titulo: "Proyecto 13 — Red Social Básica",
+                categoria: "social",
+                descripcion: "Red social simplificada con perfiles de usuario, publicaciones, sistema de amigos y comentarios.",
+                tablas: [
+                    { nombre: "usuarios", campos: "id (PK), nombre, email, password, biografia, avatar_url, fecha_registro" },
+                    { nombre: "publicaciones", campos: "id (PK), usuario_id (FK), contenido, imagen_url, likes_count, fecha_publicacion" },
+                    { nombre: "amigos", campos: "id (PK), usuario_id (FK), amigo_id (FK), estado (pendiente/aceptado), fecha_solicitud" },
+                    { nombre: "comentarios", campos: "id (PK), publicacion_id (FK), usuario_id (FK), contenido, fecha_comentario" },
+                    { nombre: "likes", campos: "id (PK), publicacion_id (FK), usuario_id (FK), fecha_like" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/usuarios", desc: "Listar usuarios" },
+                    { metodo: "GET", ruta: "/usuarios/:id", desc: "Ver perfil" },
+                    { metodo: "POST", ruta: "/publicaciones", desc: "Crear publicación" },
+                    { metodo: "GET", ruta: "/publicaciones", desc: "Ver timeline" },
+                    { metodo: "GET", ruta: "/publicaciones/usuario/:usuario_id", desc: "Publicaciones del usuario" },
+                    { metodo: "POST", ruta: "/comentarios", desc: "Agregar comentario" },
+                    { metodo: "POST", ruta: "/amigos/solicitud", desc: "Enviar solicitud de amistad" },
+                    { metodo: "PUT", ruta: "/amigos/aceptar", desc: "Aceptar solicitud" },
+                    { metodo: "POST", ruta: "/likes", desc: "Dar like a publicación" }
+                ]
+            },
+            {
+                id: 14,
+                titulo: "Proyecto 14 — Gestión de Proyectos Ágiles",
+                categoria: "gestion",
+                descripcion: "Sistema de gestión de proyectos con metodología ágil, tableros Kanban, sprints, velocity y asignación de tareas.",
+                tablas: [
+                    { nombre: "proyectos", campos: "id (PK), nombre, descripcion, fecha_inicio, fecha_fin, estado" },
+                    { nombre: "miembros", campos: "id (PK), proyecto_id (FK), usuario_id (FK), rol (owner/miembro)" },
+                    { nombre: "sprints", campos: "id (PK), proyecto_id (FK), numero, nombre, objetivo, fecha_inicio, fecha_fin, estado (planificado/activo/completado)" },
+                    { nombre: "tareas", campos: "id (PK), sprint_id (FK), titulo, descripcion, estado (todo/en_progreso/hecho), prioridad, puntos, responsable_id (FK), fecha_creacion" },
+                    { nombre: "usuarios", campos: "id (PK), nombre, email, password, rol" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/proyectos", desc: "Listar proyectos" },
+                    { metodo: "POST", ruta: "/proyectos", desc: "Crear proyecto" },
+                    { metodo: "GET", ruta: "/proyectos/:id", desc: "Ver proyecto" },
+                    { metodo: "POST", ruta: "/sprints", desc: "Crear sprint" },
+                    { metodo: "GET", ruta: "/sprints/:proyecto_id", desc: "Listar sprints" },
+                    { metodo: "POST", ruta: "/tareas", desc: "Crear tarea" },
+                    { metodo: "PUT", ruta: "/tareas/:id", desc: "Actualizar estado" },
+                    { metodo: "GET", ruta: "/tareas/sprint/:sprint_id", desc: "Tareas del sprint" },
+                    { metodo: "GET", ruta: "/tareas/usuario/:usuario_id", desc: "Tareas del usuario" }
+                ]
+            },
+            {
+                id: 15,
+                titulo: "Proyecto 15 — Portal de Vacantes",
+                categoria: "ecommerce",
+                descripcion: "Plataforma de empleo donde empresas publican vacantes y candidatos envían postulaciones.",
+                tablas: [
+                    { nombre: "empresas", campos: "id (PK), nombre, rut, email, telefono, direccion, descripcion, logo_url" },
+                    { nombre: "vacantes", campos: "id (PK), empresa_id (FK), titulo, descripcion, requisitos, ubicacion, salario, tipo_contrato, estado (activa/cerrada), fecha_publicacion" },
+                    { nombre: "postulantes", campos: "id (PK), nombre, email, telefono, cv_url, experiencia, formacion" },
+                    { nombre: "postulaciones", campos: "id (PK), vacante_id (FK), postulante_id (FK), fecha_postulacion, estado (pendiente/rechazado/entrevista/contratado), notas" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/vacantes", desc: "Listar vacantes activas" },
+                    { metodo: "GET", ruta: "/vacantes/:id", desc: "Ver detalles de vacante" },
+                    { metodo: "POST", ruta: "/vacantes", desc: "Publicar vacante" },
+                    { metodo: "PUT", ruta: "/vacantes/:id/cerrar", desc: "Cerrar vacante" },
+                    { metodo: "POST", ruta: "/postulaciones", desc: "Postular a vacante" },
+                    { metodo: "GET", ruta: "/postulaciones/vacante/:vacante_id", desc: "Postulaciones por vacante" },
+                    { metodo: "GET", ruta: "/postulaciones/postulante/:postulante_id", desc: "Mis postulaciones" },
+                    { metodo: "PUT", ruta: "/postulaciones/:id/estado", desc: "Actualizar estado" }
+                ]
+            }
+        ];
+
+        let categoriaSeleccionada = 'todas';
+
+        function renderizarProyectos() {
+            const grid = document.getElementById('gridProyectos');
+            const buscador = document.getElementById('buscadorProyectos').value.toLowerCase();
+            grid.innerHTML = '';
+            
+            let proyectosFiltrados = databaseProyectos.filter(p => {
+                const coincideCategoria = (categoriaSeleccionada === 'todas' || p.categoria === categoriaSeleccionada);
+                
+                // Búsqueda en texto general, tablas o endpoints
+                const coincidenciasTablas = p.tablas.some(t => t.nombre.toLowerCase().includes(buscador) || t.campos.toLowerCase().includes(buscador));
+                const coincidenciasEndpoints = p.endpoints.some(e => e.ruta.toLowerCase().includes(buscador) || e.desc.toLowerCase().includes(buscador));
+                const coincideTexto = p.titulo.toLowerCase().includes(buscador) || p.descripcion.toLowerCase().includes(buscador) || coincidenciasTablas || coincidenciasEndpoints;
+                
+                return coincideCategoria && coincideTexto;
+            });
+
+            if (proyectosFiltrados.length === 0) {
+                document.getElementById('sinResultados').classList.remove('hidden');
+            } else {
+                document.getElementById('sinResultados').classList.add('hidden');
+            }
+
+            proyectosFiltrados.forEach(p => {
+                // Definir colores y badges basados en la categoría
+                let colorBorder = 'border-dark-800';
+                let colorGradient = 'from-cyber-cyan/5 to-transparent';
+                let badgeCat = '';
+
+                if (p.categoria === 'gestion') {
+                    colorBorder = 'hover:border-cyber-cyan/40';
+                    badgeCat = '<span class="px-2 py-0.5 rounded bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/20">Gestión y Negocio</span>';
+                } else if (p.categoria === 'ecommerce') {
+                    colorBorder = 'hover:border-cyber-pink/40';
+                    badgeCat = '<span class="px-2 py-0.5 rounded bg-cyber-pink/10 text-cyber-pink border border-cyber-pink/20">E-Commerce y Ventas</span>';
+                } else if (p.categoria === 'social') {
+                    colorBorder = 'hover:border-cyber-purple/40';
+                    badgeCat = '<span class="px-2 py-0.5 rounded bg-cyber-purple/10 text-cyber-purple border border-cyber-purple/20">Social e Información</span>';
+                } else if (p.categoria === 'reservas') {
+                    colorBorder = 'hover:border-cyber-yellow/40';
+                    badgeCat = '<span class="px-2 py-0.5 rounded bg-cyber-yellow/10 text-cyber-yellow border border-cyber-yellow/20">Servicios de Reservas</span>';
+                }
+
+                // Generar tablas HTML
+                let tablasHtml = p.tablas.map(t => `
+                    <div class="p-2 rounded bg-dark-950/80 border border-dark-850">
+                        <div class="text-xs font-bold text-gray-200">${t.nombre}</div>
+                        <div class="text-[10px] text-gray-400 mt-0.5 leading-relaxed">${t.campos}</div>
+                    </div>
+                `).join('');
+
+                // Generar endpoints HTML
+                let endpointsHtml = p.endpoints.map(e => {
+                    let colorMetodo = 'bg-gray-800 text-gray-300';
+                    if (e.metodo === 'GET') colorMetodo = 'bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/20';
+                    if (e.metodo === 'POST') colorMetodo = 'bg-cyber-purple/10 text-cyber-purple border border-cyber-purple/20';
+                    if (e.metodo === 'PUT') colorMetodo = 'bg-cyber-yellow/10 text-cyber-yellow border border-cyber-yellow/20';
+                    if (e.metodo === 'DELETE') colorMetodo = 'bg-cyber-pink/10 text-cyber-pink border border-cyber-pink/20';
+
+                    return `
+                        <div class="flex items-center justify-between text-[11px] py-1 border-b border-dark-850 last:border-0">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold ${colorMetodo}">${e.metodo}</span>
+                                <span class="font-mono text-gray-300 truncate">${e.ruta}</span>
+                            </div>
+                            <span class="text-gray-500 text-[10px] ml-2 text-right truncate max-w-[150px]">${e.desc}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                const cardHtml = `
+                    <div class="bg-dark-900 border ${colorBorder} rounded-2xl p-5 space-y-4 flex flex-col justify-between transition-all duration-300 hover:shadow-2xl">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="text-xs text-gray-500 font-mono">ID: ${p.id.toString().padStart(2, '0')}</span>
+                                ${badgeCat}
+                            </div>
+                            <h4 class="text-base font-bold text-white leading-snug">${p.titulo}</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">${p.descripcion}</p>
+                            
+                            <!-- Tablas -->
+                            <div class="space-y-2 pt-2">
+                                <div class="text-xs font-semibold text-gray-300">Base de Datos (Tablas Relacionadas)</div>
+                                <div class="space-y-1.5">
+                                    ${tablasHtml}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Endpoints -->
+                        <div class="pt-4 border-t border-dark-800 space-y-2">
+                            <div class="text-xs font-semibold text-gray-300">Endpoints requeridos (${p.endpoints.length})</div>
+                            <div class="space-y-1">
+                                ${endpointsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+        }
+
+        function seleccionarCategoria(cat) {
+            categoriaSeleccionada = cat;
+            
+            // Actualizar estilo de los botones de filtro
+            const botones = document.querySelectorAll('#contenedorFiltros button');
+            botones.forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = "filtro-btn px-4 py-2 rounded-xl text-xs font-semibold border transition-all duration-200 bg-cyber-purple/20 border-cyber-purple text-white shadow-neon-purple";
+                } else {
+                    btn.className = "filtro-btn px-4 py-2 rounded-xl text-xs font-semibold border border-dark-800 text-gray-400 bg-dark-900 hover:text-white hover:border-cyber-purple transition-all duration-200";
+                }
+            });
+
+            renderizarProyectos();
+        }
+
+        function filtrarProyectos() {
+            renderizarProyectos();
+        }
+
+        // Sistema para copiar comandos rápidos
+        function copiarComando(comando, elemento) {
+            const textarea = document.createElement('textarea');
+            textarea.value = comando;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const textoOriginal = elemento.innerHTML;
+            elemento.innerHTML = '¡Copiado!';
+            elemento.classList.add('text-cyber-green', 'bg-cyber-green/10');
+            setTimeout(() => {
+                elemento.innerHTML = textoOriginal;
+                elemento.classList.remove('text-cyber-green', 'bg-cyber-green/10');
+            }, 1500);
+        }
+
+        // Sistema para copiar bloques de código
+        function copiarCodigo(idElemento, elemento) {
+            const codigo = document.getElementById(idElemento).innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = codigo;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const textoOriginal = elemento.innerHTML;
+            elemento.innerHTML = '¡Copiado!';
+            elemento.classList.add('text-cyber-green', 'bg-cyber-green/10');
+            setTimeout(() => {
+                elemento.innerHTML = textoOriginal;
+                elemento.classList.remove('text-cyber-green', 'bg-cyber-green/10');
+            }, 1500);
+        }
+
+        // Calculadora Interactiva de Rúbrica
+        function calcularNota() {
+            const checkboxes = document.querySelectorAll('#calculadoraRubrica input[type="checkbox"]');
+            let total = 0;
+            checkboxes.forEach(chk => {
+                if (chk.checked) {
+                    total += parseInt(chk.getAttribute('data-puntos'));
+                }
+            });
+            const marcador = document.getElementById('totalPuntos');
+            marcador.innerText = total;
+
+            // Cambiar color de los números según aprobación
+            if (total >= 60) {
+                marcador.className = "text-4xl font-extrabold font-mono text-cyber-green transition-all";
+            } else {
+                marcador.className = "text-4xl font-extrabold font-mono text-cyber-pink transition-all";
+            }
+        }
+
+        // Renderizado inicial
+        window.onload = function() {
+            renderizarProyectos();
+            calcularNota();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Instalación: Node.js y VS Code</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0B0F19',
+                        cardbg: 'rgba(30, 41, 59, 0.7)',
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for code blocks */
+        pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+        pre::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-slate-300 font-sans antialiased relative min-h-screen selection:bg-fuchsia-500 selection:text-white">
+
+    <!-- Background glowing orbs -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/20 blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[120px]"></div>
+        <div class="absolute top-[40%] left-[60%] w-[30%] h-[30%] rounded-full bg-emerald-600/10 blur-[100px]"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-6 py-12 md:py-20 relative z-10">
+        
+        <!-- Header -->
+        <header class="text-center mb-16">
+            <div class="inline-block mb-4 p-2 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 p-[2px]">
+                <div class="bg-darkbg rounded-xl px-4 py-1 text-sm font-semibold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-indigo-400">
+                    Ubuntu 24.04 LTS
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-yellow-400 mb-6 animate-gradient-x">
+                Instala Visual Studio Code
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto">
+                Guía paso a paso para instalar y configurar <span class="text-blue-400 font-semibold">Visual Studio Code</span> en Ubuntu 24.04 LTS como un profesional.
+            </p>
+        </header>
+
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- SECCIÓN VS CODE -->
+            <section class="backdrop-blur-xl bg-cardbg border border-slate-700/50 rounded-3xl overflow-hidden shadow-2xl relative group">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 to-cyan-600"></div>
+                <div class="p-8">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/30 text-blue-400 text-2xl shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-white">Visual Studio Code</h2>
+                    </div>
+                    <p class="text-slate-400 mb-8 text-sm">
+                        Instalaremos el editor de código utilizando los repositorios oficiales de Microsoft para futuras actualizaciones.
+                    </p>
+
+                    <div class="space-y-8">
+                        <!-- Step 1 & 2 -->
+                        <div class="relative pl-6 border-l-2 border-blue-500/30">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-darkbg border-2 border-blue-500"></div>
+                            <h3 class="text-lg font-semibold text-blue-300 mb-2">Paso 1 y 2 — Actualizar y Dependencias</h3>
+                            <p class="text-sm text-slate-400 mb-3">Actualiza e instala herramientas necesarias.</p>
+                            <div class="relative bg-black/50 rounded-lg p-4 border border-slate-700 group/code">
+                                <button onclick="copyCode(this)" class="absolute top-2 right-2 text-slate-500 hover:text-blue-400 transition-colors bg-slate-800 hover:bg-slate-700 rounded px-2 py-1 text-xs opacity-0 group-hover/code:opacity-100"><i class="fa-regular fa-copy"></i> Copiar</button>
+                                <pre><code class="text-blue-400 text-sm font-mono">sudo apt update
+sudo apt install wget gpg apt-transport-https -y</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative pl-6 border-l-2 border-blue-500/30">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-darkbg border-2 border-blue-500"></div>
+                            <h3 class="text-lg font-semibold text-blue-300 mb-2">Paso 3 — Agregar Clave GPG</h3>
+                            <p class="text-sm text-slate-400 mb-3">Permite verificar la autenticidad de los paquetes.</p>
+                            <div class="relative bg-black/50 rounded-lg p-4 border border-slate-700 group/code">
+                                <button onclick="copyCode(this)" class="absolute top-2 right-2 text-slate-500 hover:text-blue-400 transition-colors bg-slate-800 hover:bg-slate-700 rounded px-2 py-1 text-xs opacity-0 group-hover/code:opacity-100"><i class="fa-regular fa-copy"></i> Copiar</button>
+                                <pre><code class="text-blue-400 text-sm font-mono overflow-x-auto block">wget -qO- https://packages.microsoft.com/keys/microsoft.asc | \
+gpg --dearmor | \
+sudo tee /usr/share/keyrings/microsoft.gpg > /dev/null</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative pl-6 border-l-2 border-blue-500/30">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-darkbg border-2 border-blue-500"></div>
+                            <h3 class="text-lg font-semibold text-blue-300 mb-2">Paso 4 — Agregar Repositorio</h3>
+                            <p class="text-sm text-slate-400 mb-3">Agrega el repositorio estable de VS Code.</p>
+                            <div class="relative bg-black/50 rounded-lg p-4 border border-slate-700 group/code">
+                                <button onclick="copyCode(this)" class="absolute top-2 right-2 text-slate-500 hover:text-blue-400 transition-colors bg-slate-800 hover:bg-slate-700 rounded px-2 py-1 text-xs opacity-0 group-hover/code:opacity-100"><i class="fa-regular fa-copy"></i> Copiar</button>
+                                <pre><code class="text-blue-400 text-sm font-mono overflow-x-auto block">echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/code stable main" | \
+sudo tee /etc/apt/sources.list.d/vscode.list</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 & 6 -->
+                        <div class="relative pl-6 border-l-2 border-blue-500/30">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-darkbg border-2 border-blue-500"></div>
+                            <h3 class="text-lg font-semibold text-blue-300 mb-2">Paso 5 y 6 — Actualizar e Instalar</h3>
+                            <p class="text-sm text-slate-400 mb-3">Recarga la lista y finalmente instala.</p>
+                            <div class="relative bg-black/50 rounded-lg p-4 border border-slate-700 group/code">
+                                <button onclick="copyCode(this)" class="absolute top-2 right-2 text-slate-500 hover:text-blue-400 transition-colors bg-slate-800 hover:bg-slate-700 rounded px-2 py-1 text-xs opacity-0 group-hover/code:opacity-100"><i class="fa-regular fa-copy"></i> Copiar</button>
+                                <pre><code class="text-blue-400 text-sm font-mono">sudo apt update
+sudo apt install code -y</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Step 7 -->
+                        <div class="relative pl-6 border-l-2 border-transparent">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_10px_#3b82f6]"></div>
+                            <h3 class="text-lg font-semibold text-blue-300 mb-2">Paso 7 — Verificar</h3>
+                            <p class="text-sm text-slate-400 mb-3">Comprueba la versión instalada.</p>
+                            <div class="relative bg-black/50 rounded-lg p-4 border border-slate-700 group/code">
+                                <button onclick="copyCode(this)" class="absolute top-2 right-2 text-slate-500 hover:text-blue-400 transition-colors bg-slate-800 hover:bg-slate-700 rounded px-2 py-1 text-xs opacity-0 group-hover/code:opacity-100"><i class="fa-regular fa-copy"></i> Copiar</button>
+                                <pre><code class="text-blue-400 text-sm font-mono">code --version</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer / Ready Message -->
+        <div class="mt-16 text-center">
+            <div class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-indigo-500/10 border border-fuchsia-500/30 backdrop-blur-md text-white font-medium shadow-[0_0_30px_rgba(217,70,239,0.15)]">
+                <i class="fa-solid fa-rocket text-fuchsia-400 text-xl"></i>
+                <span><strong>¡Listo!</strong> Tu entorno de desarrollo está configurado. Escribe <code class="bg-black/40 px-2 py-1 rounded text-cyan-300 font-mono">code .</code> en tu terminal para empezar.</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script to handle Copy to Clipboard -->
+    <script>
+        function copyCode(btn) {
+            const pre = btn.parentElement;
+            const codeEl = pre.querySelector('code');
+            const code = codeEl.innerText;
+            
+            // Usando execCommand como fallback seguro para iframes
+            const textArea = document.createElement("textarea");
+            textArea.value = code;
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!';
+                btn.classList.add('text-green-400');
+                btn.classList.remove('text-slate-500');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.remove('text-green-400');
+                    btn.classList.add('text-slate-500');
+                }, 2000);
+            } catch (err) {
+                console.error('Error al copiar', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>

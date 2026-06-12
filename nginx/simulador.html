@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección Interactiva: Instalación Profesional de NGINX en Ubuntu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',      /* Slate 950 */
+                            card: '#0b0f19',      /* Custom dark slate */
+                            border: '#1e293b',    /* Slate 800 */
+                            accent: '#10b981',    /* Emerald 500 (Nginx color) */
+                            glow: '#059669',      /* Darker emerald */
+                            cyan: '#06b6d4',
+                            magenta: '#d946ef',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        /* Glowing neon line animation */
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .gradient-glow {
+            background: linear-gradient(270deg, #10b981, #06b6d4, #d946ef, #10b981);
+            background-size: 600% 600%;
+            animation: flow 10s ease infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 min-h-screen selection:bg-brand-accent selection:text-brand-dark overflow-x-hidden">
+
+    <!-- Top Glow Header decoration -->
+    <div class="h-1.5 w-full gradient-glow"></div>
+
+    <!-- Navigation Bar -->
+    <header class="border-b border-brand-border bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50 px-4 py-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent shadow-lg shadow-brand-accent/10">
+                    <!-- Custom SVG representing server/nginx structure -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-brand-accent uppercase tracking-widest block leading-none">SYSADMIN PRO</span>
+                    <h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                        Lección NGINX Oficial
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Global Progress Tracker -->
+            <div class="flex items-center gap-4 w-full sm:w-auto justify-end">
+                <div class="hidden md:block text-right">
+                    <p class="text-xs text-slate-400">Progreso de la clase</p>
+                    <p class="text-sm font-bold text-white" id="global-progress-text">Paso 1 de 8 (12%)</p>
+                </div>
+                <div class="w-full sm:w-48 bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700/50">
+                    <div id="global-progress-bar" class="bg-brand-accent h-full rounded-full transition-all duration-500 ease-out shadow-lg shadow-brand-accent/40" style="width: 12.5%;"></div>
+                </div>
+                <div class="px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-xs font-bold text-brand-accent" id="progress-badge">
+                    12%
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:py-10">
+        
+        <!-- Welcome banner/intro -->
+        <div class="mb-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-brand-card to-slate-900 border border-brand-border relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-brand-accent/5 rounded-full blur-2xl"></div>
+            <div class="absolute -left-10 -top-10 w-44 h-44 bg-brand-cyan/5 rounded-full blur-2xl"></div>
+            
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-brand-border text-xs font-semibold text-brand-cyan mb-4">
+                    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                    Ubuntu 22.04 LTS / 24.04 LTS
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                    Instalación de NGINX desde el Repositorio Oficial
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Aprende el método de producción más seguro y actualizado. En lugar de utilizar los paquetes genéricos y desactualizados del repositorio de Ubuntu, configuraremos la fuente firmada por el equipo de seguridad de <strong class="text-brand-accent">NGINX Official Repository</strong> para garantizar la máxima velocidad, estabilidad y últimas funciones HTTP/3 y seguridad.
+                </p>
+            </div>
+        </div>
+
+        <!-- Mode Selectors and Quick Options -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex rounded-xl bg-slate-900 p-1 border border-brand-border">
+                <button id="btn-guided" onclick="switchView('guided')" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 bg-brand-accent text-brand-dark shadow-md shadow-brand-accent/15">
+                    📖 Paso a Paso
+                </button>
+                <button id="btn-all" onclick="switchView('all')" class="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 text-slate-400 hover:text-white">
+                    📋 Guía Completa
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent"></span> Terminal SSH conectada
+                </span>
+                <button onclick="resetLab()" class="px-3 py-1.5 rounded-lg border border-slate-700 hover:border-red-500 hover:text-red-400 text-xs text-slate-400 transition-all duration-150 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    Reiniciar progreso
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop Two Column Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Panel: Lesson Steps -->
+            <div id="lesson-steps-container" class="lg:col-span-7 space-y-6">
+                
+                <!-- Guided Mode Wrapper (Default) -->
+                <div id="guided-mode-wrapper" class="space-y-6">
+                    <!-- Current Step Card -->
+                    <div class="bg-brand-card border border-brand-accent/40 rounded-3xl p-6 sm:p-8 relative shadow-xl shadow-brand-accent/5 transition-all duration-300">
+                        <!-- Step top decorator -->
+                        <div class="absolute top-0 left-0 w-24 h-1 bg-brand-accent rounded-tr-full"></div>
+                        
+                        <!-- Header Step Info -->
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 bg-brand-accent/10 border border-brand-accent/30 text-brand-accent text-xs font-bold rounded-full uppercase tracking-wider block" id="step-badge">
+                                Paso 1 de 8
+                            </span>
+                            <div class="flex gap-2">
+                                <button onclick="prevStep()" id="prev-btn" class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                                </button>
+                                <button onclick="nextStep()" id="next-btn" class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step Dynamic Content Area -->
+                        <div id="dynamic-step-content" class="space-y-5">
+                            <!-- Injected by JavaScript -->
+                        </div>
+
+                        <!-- Card Action Panel -->
+                        <div class="mt-8 pt-6 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brand-accent animate-ping"></span>
+                                <span class="text-xs text-slate-400">Ejecuta el comando en el simulador para marcar este paso.</span>
+                            </div>
+                            <div class="flex gap-3 w-full sm:w-auto">
+                                <button id="exec-btn-primary" onclick="triggerStepCommand()" class="w-full sm:w-auto px-5 py-2.5 bg-brand-accent hover:bg-brand-accent/90 text-brand-dark font-bold text-xs rounded-xl shadow-lg shadow-brand-accent/25 hover:shadow-brand-accent/40 active:scale-95 transition-all flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    Ejecutar en Simulador
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Tip Card -->
+                    <div class="p-5 rounded-2xl bg-brand-cyan/5 border border-brand-cyan/20 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-cyan mb-1">Información de Producción</h4>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed" id="dynamic-step-tip">
+                                Actualizar la lista de repositorios y tus paquetes actuales garantiza que las dependencias requeridas se sincronicen perfectamente con las claves GPG del repositorio oficial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Steps (Full Guide) View Wrapper (Hidden initially) -->
+                <div id="all-steps-wrapper" class="space-y-6 hidden">
+                    <!-- Steps will be dynamically rendered here as an expandable or scrollable timeline -->
+                    <div id="all-steps-timeline" class="space-y-6">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Panel: Interactive Terminal Simulator & Navigation List -->
+            <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+                
+                <!-- Terminal Component -->
+                <div class="bg-[#05070c] border border-brand-border rounded-2xl overflow-hidden shadow-2xl flex flex-col h-[480px]">
+                    <!-- Terminal Header Bar -->
+                    <div class="bg-[#0b0f19] border-b border-brand-border px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            <span class="ml-2 text-xs font-semibold text-slate-400 code-font">admin@ubuntu-server:~</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-brand-cyan/10 border border-brand-cyan/20 text-[10px] text-brand-cyan font-bold code-font">SSH</span>
+                            <button onclick="clearTerminal()" class="text-slate-500 hover:text-slate-300 transition-colors p-1" title="Limpiar Terminal">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Terminal Screenspace -->
+                    <div id="terminal-screen" class="p-4 flex-1 overflow-y-auto text-xs code-font text-slate-300 space-y-3 leading-relaxed">
+                        <!-- Welcome message -->
+                        <div class="text-slate-500">Sesión iniciada correctamente en servidor remoto Ubuntu 24.04 LTS.</div>
+                        <div class="text-slate-500">Listo para ejecutar comandos del tutorial de NGINX.</div>
+                        <div class="text-emerald-400/80">Tip: ¡Haz clic en el botón "Ejecutar en Simulador" para ver cómo funciona en la terminal de verdad!</div>
+                        
+                        <!-- Terminal interactive history will go here -->
+                        <div id="terminal-history" class="space-y-4"></div>
+                        
+                        <!-- Invisible anchor for autoscroll -->
+                        <div id="terminal-anchor"></div>
+                    </div>
+                </div>
+
+                <!-- Navigation Roadmap -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl p-5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Mapa de Ruta</h3>
+                    <div class="grid grid-cols-4 gap-2" id="roadmap-grid">
+                        <!-- Roadmap buttons injected dynamically -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Section Break -->
+        <div class="my-16 border-t border-brand-border/40 relative">
+            <span class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 bg-brand-dark text-slate-500 text-xs font-semibold uppercase tracking-widest">Sección Evaluativa</span>
+        </div>
+
+        <!-- Interactive Quiz Section -->
+        <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-b from-brand-card to-slate-950 border border-brand-border p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-magenta/5 rounded-full blur-3xl"></div>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-start relative z-10">
+                <!-- Quiz Info Panel -->
+                <div class="md:w-1/3">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-magenta/10 border border-brand-magenta/20 flex items-center justify-center text-brand-magenta mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Desafío Final NGINX</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Completa el breve cuestionario para validar tus nuevos conocimientos técnicos sobre NGINX en Ubuntu y genera un certificado de lección aprobado.
+                    </p>
+                    
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span id="quiz-badge" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold">Cuestionario Bloqueado</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Card Container -->
+                <div class="md:w-2/3 w-full bg-slate-900/50 border border-brand-border rounded-2xl p-6 relative">
+                    <!-- Locked state overlay -->
+                    <div id="quiz-lock-overlay" class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center z-20">
+                        <div class="w-10 h-10 rounded-full bg-brand-amber/10 border border-brand-amber/30 text-brand-amber flex items-center justify-center mb-3">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">Módulo Evaluativo Bloqueado</h4>
+                        <p class="text-slate-400 text-xs max-w-sm mb-4">
+                            Completa los 8 pasos de instalación usando el simulador de terminal SSH para habilitar el cuestionario.
+                        </p>
+                        <!-- Quick bypass or just instructions -->
+                        <div class="h-1.5 w-32 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="quiz-lock-progress-bar" class="bg-brand-accent h-full rounded-full transition-all duration-300" style="width: 12.5%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Question Content -->
+                    <div id="quiz-content" class="space-y-6 hidden">
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span class="font-bold text-brand-magenta" id="quiz-progress-text">Pregunta 1 de 3</span>
+                            <span id="quiz-score" class="px-2 py-0.5 rounded bg-brand-magenta/10 border border-brand-magenta/20 text-brand-magenta font-bold">Puntuación: 0%</span>
+                        </div>
+
+                        <!-- Current Question Title -->
+                        <h4 id="quiz-question" class="text-sm sm:text-base font-bold text-white leading-snug">
+                            ¿Por qué es recomendable instalar NGINX desde su repositorio oficial en lugar del de Ubuntu por defecto?
+                        </h4>
+
+                        <!-- Options wrapper -->
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <!-- Action/Result row -->
+                        <div class="flex items-center justify-between pt-4 border-t border-brand-border">
+                            <p id="quiz-feedback" class="text-xs font-semibold text-slate-400 italic">Selecciona una respuesta para continuar...</p>
+                            <button id="quiz-action-btn" onclick="nextQuizQuestion()" disabled class="px-4 py-2 bg-brand-magenta text-white font-bold text-xs rounded-xl hover:bg-brand-magenta/90 shadow-lg shadow-brand-magenta/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                                Siguiente Pregunta
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Completion State -->
+                    <div id="quiz-completion-panel" class="hidden text-center py-6 space-y-6">
+                        <div class="w-16 h-16 bg-brand-accent/10 border border-brand-accent/20 rounded-2xl mx-auto flex items-center justify-center text-brand-accent">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white">¡Has completado el Desafío NGINX!</h4>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-md mx-auto">
+                                Has superado todas las preguntas correctamente. Ahora puedes certificar tu participación en este módulo introductorio de Sysadmin.
+                            </p>
+                        </div>
+
+                        <!-- Form for certificate generation -->
+                        <div class="max-w-sm mx-auto p-4 bg-slate-900 border border-brand-border rounded-xl space-y-3">
+                            <label class="block text-xs font-semibold text-slate-400 text-left">Tu nombre completo:</label>
+                            <input type="text" id="cert-student-name" placeholder="Escribe tu nombre aquí..." class="w-full bg-brand-dark border border-brand-border rounded-lg px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-brand-accent transition-colors">
+                            <button onclick="generateCertificate()" class="w-full py-2 bg-gradient-to-r from-brand-accent to-brand-cyan text-brand-dark font-bold text-xs rounded-lg hover:shadow-lg hover:shadow-brand-accent/25 transition-all">
+                                Generar Certificado de Logro
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Modal for simulated alert / notification -->
+        <div id="custom-modal" class="fixed inset-0 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm z-50 p-4 opacity-0 pointer-events-none transition-all duration-300">
+            <div class="bg-brand-card border border-brand-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+                <div class="w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/30 text-brand-accent flex items-center justify-center" id="modal-icon-container">
+                    <!-- Injected dynamically -->
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white" id="modal-title">Título del Aviso</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed" id="modal-body">Mensaje del sistema...</p>
+                </div>
+                <div class="flex justify-end pt-2">
+                    <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl transition-colors">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificate Modal Overlay (For viewing generated certificate) -->
+        <div id="cert-modal" class="fixed inset-0 flex items-center justify-center bg-slate-950/90 backdrop-blur-md z-50 p-4 opacity-0 pointer-events-none transition-all duration-300">
+            <div class="bg-[#05070c] border-2 border-brand-accent/50 rounded-3xl max-w-2xl w-full p-8 sm:p-12 relative shadow-2xl shadow-brand-accent/10 flex flex-col items-center text-center">
+                
+                <button onclick="closeCertModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+
+                <!-- Certificate Frame Decoration -->
+                <div class="absolute inset-4 border border-slate-900 pointer-events-none rounded-2xl"></div>
+                <div class="absolute inset-6 border border-brand-border/40 pointer-events-none rounded-xl"></div>
+
+                <!-- Certificate Logo/Icon -->
+                <div class="w-16 h-16 rounded-full bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-6 relative z-10">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+                </div>
+
+                <span class="text-xs font-bold text-brand-accent uppercase tracking-widest block mb-4 relative z-10">Certificado de Finalización de Lección</span>
+                
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight relative z-10 mb-2">
+                    Nivel Sysadmin: NGINX Pro
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-md mx-auto mb-8 relative z-10">
+                    Por haber configurado con éxito las llaves y repositorios oficiales de NGINX, optimizando prioridades de paquetes e implementando un servidor web robusto y seguro en Ubuntu.
+                </p>
+
+                <div class="space-y-1 mb-8 relative z-10">
+                    <span class="text-slate-500 text-[10px] uppercase tracking-widest block">Otorgado con distinción a</span>
+                    <h3 id="cert-viewer-name" class="text-xl sm:text-2xl font-black text-white italic border-b border-brand-border pb-2 inline-block px-8">Estudiante Certificado</h3>
+                </div>
+
+                <div class="flex justify-between items-center w-full max-w-md mt-6 pt-6 border-t border-brand-border/40 relative z-10 text-xs text-slate-500">
+                    <div>
+                        <p class="font-semibold text-slate-400" id="cert-date">29 de mayo de 2026</p>
+                        <p>Fecha de Expedición</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-semibold text-brand-accent">Autenticado en Local</p>
+                        <p>ID: <span class="code-font" id="cert-id">NX-589A-24</span></p>
+                    </div>
+                </div>
+
+                <button onclick="closeCertModal()" class="mt-10 px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl transition-all relative z-10">
+                    Volver a la Lección
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-brand-border/40 bg-brand-dark/50 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 text-xs text-slate-500 space-y-2">
+            <p>Hecho con amor sysadmin para optimizar el despliegue de microservicios estables.</p>
+            <p>&copy; 2026 Lección de NGINX Profesional. Licencia MIT. Úsala libremente para capacitar a tu equipo.</p>
+        </div>
+    </footer>
+
+    <!-- Lesson Data & Interactive JS Application -->
+    <script>
+        // Database of Steps, Instructions, Commands, and Simulated Terminal outputs
+        const LESSON_STEPS = [
+            {
+                number: 1,
+                title: "Actualizar Paquetes del Sistema",
+                badge: "Paso 1 de 8",
+                desc: "Antes de instalar cualquier repositorio nuevo, es fundamental sincronizar las bases de datos de software locales de Ubuntu para evitar conflictos de bibliotecas.",
+                alert: "El uso de la bandera <code>-y</code> asegura una actualización no interactiva adecuada para automatización en servidores remotos.",
+                code: "sudo apt update && sudo apt upgrade -y",
+                tip: "La actualización inicial asegura que la clave local de Ubuntu (ubuntu-keyring) y los módulos de SSL estén al día.",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ sudo apt update && sudo apt upgrade -y",
+                    "Obteniendo:1 http://archive.ubuntu.com/ubuntu noble InRelease [126 kB]",
+                    "Obteniendo:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]",
+                    "Descargados 252 kB en 1s (252 kB/s)",
+                    "Leyendo lista de paquetes... Hecho",
+                    "Creando árbol de dependencias... Hecho",
+                    "Calculando la actualización... Hecho",
+                    "0 actualizados, 0 nuevos se instalarán, 0 para eliminar y 0 no actualizados.",
+                    "Proceso finalizado con éxito. ✅"
+                ]
+            },
+            {
+                number: 2,
+                title: "Instalar Herramientas Auxiliares",
+                badge: "Paso 2 de 8",
+                desc: "Para registrar y autenticar correctamente el canal de distribución oficial de NGINX, necesitamos herramientas que nos permitan descargar llaves, validar certificados y configurar firmas.",
+                alert: "Instalaremos <code>curl</code> para las solicitudes, <code>gnupg2</code> para cifrado y firmas GPG, y <code>ubuntu-keyring</code> para evitar advertencias de procedencia.",
+                code: "sudo apt install curl gnupg2 ca-certificates lsb-release ubuntu-keyring -y",
+                tip: "Muchos servidores mínimos no traen curl o gnupg2 de fábrica. Instalarlos es un estándar en DevOps.",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ sudo apt install curl gnupg2 ca-certificates lsb-release ubuntu-keyring -y",
+                    "Leyendo lista de paquetes... Hecho",
+                    "Creando árbol de dependencias... Hecho",
+                    "ubuntu-keyring ya está en su versión más reciente.",
+                    "ca-certificates ya está en su versión más reciente.",
+                    "curl ya está en su versión más reciente.",
+                    "gnupg2 ya está en su versión más reciente.",
+                    "lsb-release ya está en su versión más reciente.",
+                    "0 actualizados, 0 nuevos se instalarán, 0 para eliminar.",
+                    "Servicio de dependencias base configurado correctamente. ✅"
+                ]
+            },
+            {
+                number: 3,
+                title: "Importar la Clave Oficial de NGINX",
+                badge: "Paso 3 de 8",
+                desc: "Para que tu sistema Ubuntu confíe ciegamente en los paquetes creados por el equipo principal de NGINX, debes registrar su clave criptográfica GPG oficial en el almacén de seguridad local de APT.",
+                alert: "La tubería hace tres cosas: descarga la clave pública, la desarmadura (la vuelve binaria pura para evitar bloqueos) y la guarda de forma segura en <code>/usr/share/keyrings</code>.",
+                code: "curl https://nginx.org/keys/nginx_signing.key | gpg --dearmor | sudo tee /usr/share/keyrings/nginx-archive-keyring.gpg >/dev/null",
+                tip: "Luego, para mayor seguridad, verificaremos la integridad de la llave descargada imprimiendo sus huellas de autenticidad en la terminal.",
+                verifyCode: "gpg --dry-run --quiet --import --import-options import-show /usr/share/keyrings/nginx-archive-keyring.gpg",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ curl https://nginx.org/keys/nginx_signing.key | gpg --dearmor | sudo tee /usr/share/keyrings/nginx-archive-keyring.gpg >/dev/null",
+                    "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+                    "                                 Dload  Upload   Total   Spent    Left  Speed",
+                    "100  2873  100  2873    0     0   4100      0 --:--:-- --:--:-- --:--:--  4104",
+                    "admin@ubuntu-server:~$ gpg --dry-run --quiet --import --import-options import-show /usr/share/keyrings/nginx-archive-keyring.gpg",
+                    "pub   rsa2048 2011-08-19 [SC] [caduca: 2027-05-24]",
+                    "      573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62",
+                    "uid                      nginx signing key <signing-key@nginx.com>",
+                    "Huella criptográfica coincide perfectamente con el firmante original de Nginx. ✅"
+                ]
+            },
+            {
+                number: 4,
+                title: "Agregar el Repositorio de NGINX",
+                badge: "Paso 4 de 8",
+                desc: "Con la firma de confianza configurada, ahora añadiremos la dirección URL del repositorio oficial de NGINX de manera dinámica (usando <code>lsb_release -cs</code> para auto-detectar tu versión de Ubuntu como 'noble', 'jammy' o 'focal').",
+                alert: "Guardaremos esta fuente aislada en <code>/etc/apt/sources.list.d/nginx.list</code> en vez de modificar el archivo global del sistema.",
+                code: "echo \"deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu $(lsb_release -cs) nginx\" | sudo tee /etc/apt/sources.list.d/nginx.list",
+                tip: "Este comando asegura que obtengas el canal 'estable' recomendado de NGINX.",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ echo \"deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu noble nginx\" | sudo tee /etc/apt/sources.list.d/nginx.list",
+                    "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu noble nginx",
+                    "Repositorio de NGINX agregado correctamente a la lista de fuentes aisladas. ✅"
+                ]
+            },
+            {
+                number: 5,
+                title: "Configurar Prioridad del Repositorio (Pinning)",
+                badge: "Paso 5 de 8",
+                desc: "Ubuntu cuenta con una versión de NGINX en su repositorio genérico. Para obligar a que el sistema prefiera SIEMPRE el canal oficial que acabamos de agregar, debemos definir una regla de prioridad alta (Pinning).",
+                alert: "Le daremos una prioridad de 900 al origen 'nginx.org', de modo que apt-get nunca intente sobrescribir tu instalación con paquetes de Ubuntu.",
+                code: "echo -e \"Package: *\\nPin: origin nginx.org\\nPin: release o=nginx\\nPin-Priority: 900\\n\" | sudo tee /etc/apt/preferences.d/99nginx",
+                tip: "Esta técnica de sysadmin es ideal para prevenir problemas silenciosos al realizar actualizaciones desatendidas del sistema.",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ echo -e \"Package: *\\nPin: origin nginx.org\\nPin: release o=nginx\\nPin-Priority: 900\\n\" | sudo tee /etc/apt/preferences.d/99nginx",
+                    "Package: *",
+                    "Pin: origin nginx.org",
+                    "Pin: release o=nginx",
+                    "Pin-Priority: 900",
+                    "Regla de pinning de alta prioridad registrada en APT. ✅"
+                ]
+            },
+            {
+                number: 6,
+                title: "Instalar NGINX",
+                badge: "Paso 6 de 8",
+                desc: "¡Ha llegado el momento! Primero debemos actualizar la lista de paquetes para que Ubuntu lea la nueva fuente de NGINX, y luego ejecutamos la instalación oficial.",
+                alert: "Durante este proceso verás en consola cómo los paquetes se descargan desde el servidor oficial de NGINX.org y no de los de Canonical.",
+                code: "sudo apt update && sudo apt install nginx -y",
+                tip: "La instalación inicial configura las estructuras de directorios predeterminadas como /etc/nginx.",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ sudo apt update && sudo apt install nginx -y",
+                    "Obteniendo:1 http://nginx.org/packages/ubuntu noble nginx [12.4 kB]",
+                    "Leyendo lista de paquetes... Hecho",
+                    "Configurando nginx (1.26.1-1~noble) ...",
+                    "Añadiendo el grupo de sistema 'nginx' (GID 129) ...",
+                    "Añadiendo el usuario del sistema 'nginx' (UID 124) al grupo 'nginx' ...",
+                    "Instalando nuevos archivos de configuración de manera predeterminada...",
+                    "Procesando disparadores para systemd (255.4-1ubuntu8)...",
+                    "Instalación de NGINX completada con éxito. ✅"
+                ]
+            },
+            {
+                number: 7,
+                title: "Verificar la Versión y Estado",
+                badge: "Paso 7 de 8",
+                desc: "Siempre debemos certificar que la versión de NGINX en ejecución proviene del canal oficial y que el proceso del sistema Daemon se encuentre activo sin errores.",
+                alert: "Inspecciona la versión con <code>-v</code> y luego lee la información en vivo de Systemd.",
+                code: "nginx -v && sudo systemctl status nginx",
+                tip: "La versión estable instalada debería ser la versión 1.26.x o superior de NGINX oficial, en lugar de versiones obsoletas como la 1.18.",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ nginx -v",
+                    "nginx version: nginx/1.26.1",
+                    "admin@ubuntu-server:~$ sudo systemctl status nginx",
+                    "● nginx.service - nginx - high performance web server",
+                    "     Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; preset: enabled)",
+                    "     Active: active (running) since Fri 2026-05-29 02:05:12 UTC; 4s ago",
+                    "       Docs: https://nginx.org/en/docs/",
+                    "    Process: 12456 ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf (code=exited, status=0/SUCCESS)",
+                    "   Main PID: 12457 (nginx)",
+                    "      Tasks: 2 (limit: 2280)",
+                    "     Memory: 2.1M",
+                    "        CPU: 12ms",
+                    "     CGroup: /system.slice/nginx.service",
+                    "             ├─12457 \"nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf\"",
+                    "             └─12458 \"nginx: worker process\"",
+                    "Servicios de servidor web listos y escuchando peticiones en el puerto 80. ✅"
+                ]
+            },
+            {
+                number: 8,
+                title: "Habilitar el Inicio Automático del Servicio",
+                badge: "Paso 8 de 8",
+                desc: "Por último, para evitar que tu sitio web quede fuera de servicio ante cualquier reinicio accidental o mantenimiento programado del servidor físico de Ubuntu, debes registrar NGINX en el inicio automático de Systemd.",
+                alert: "El comando <code>enable</code> creará los enlaces simbólicos de persistencia y <code>start</code> garantizará su ejecución inmediata.",
+                code: "sudo systemctl enable nginx && sudo systemctl start nginx",
+                tip: "¡Excelente trabajo! Has instalado y configurado NGINX siguiendo estrictos estándares corporativos.",
+                terminalResponse: [
+                    "admin@ubuntu-server:~$ sudo systemctl enable nginx && sudo systemctl start nginx",
+                    "Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.",
+                    "Executing: /usr/lib/systemd/systemd-sysv-install enable nginx",
+                    "Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.",
+                    "¡Persistencia en reinicio de sistema completada! Servidor web 100% operativo. 🚀"
+                ]
+            }
+        ];
+
+        const QUIZ_QUESTIONS = [
+            {
+                question: "¿Cuál es el principal beneficio de instalar NGINX desde el repositorio oficial de NGINX.org en lugar del de Ubuntu?",
+                options: [
+                    "Evita tener que usar la terminal de comandos durante el despliegue del servidor.",
+                    "Garantiza el acceso directo a la versión estable más reciente con soporte HTTP/3, últimos parches de seguridad y rendimiento puro.",
+                    "Reduce el uso de memoria RAM a cero."
+                ],
+                correctIndex: 1,
+                feedback: "¡Exacto! El repositorio de Ubuntu congela versiones antiguas (a veces de años de desfase), lo que te priva de optimizaciones y parches de seguridad vitales."
+            },
+            {
+                question: "¿Qué logramos al configurar el archivo '/etc/apt/preferences.d/99nginx' con Pin-Priority: 900?",
+                options: [
+                    "Le ordenamos a Ubuntu dar prioridad de red máxima al puerto web 80.",
+                    "Configuramos el límite máximo de conexiones simultáneas en la base de datos.",
+                    "Establecemos que APT priorice siempre los paquetes provenientes de nginx.org por encima del repositorio genérico de Ubuntu."
+                ],
+                correctIndex: 2,
+                feedback: "¡Brillante! El APT Pinning es una técnica crucial para evitar que actualizaciones de Ubuntu reemplacen accidentalmente tu NGINX de alto rendimiento."
+            },
+            {
+                question: "¿Qué comando nos permite verificar la validez y el propietario de la clave GPG de NGINX sin alterarla en el llavero local?",
+                options: [
+                    "gpg --dry-run --quiet --import --import-options import-show /usr/share/keyrings/nginx-archive-keyring.gpg",
+                    "sudo apt update",
+                    "nginx -v"
+                ],
+                correctIndex: 0,
+                feedback: "¡Perfecto! Al usar --dry-run podemos examinar la clave del archivo de forma segura sin realizar cambios definitivos en el sistema."
+            }
+        ];
+
+        // State variables
+        let currentStepIndex = 0;
+        let completedSteps = new Set();
+        let activeView = 'guided'; // 'guided' | 'all'
+        
+        let quizActive = false;
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        // Initialize App on DOM Ready
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGuidedStep();
+            renderRoadmap();
+            updateProgressDOM();
+        });
+
+        // Toggle Views: Guided Step-by-Step vs Full Guide list
+        function switchView(view) {
+            activeView = view;
+            const btnGuided = document.getElementById('btn-guided');
+            const btnAll = document.getElementById('btn-all');
+            const guidedWrapper = document.getElementById('guided-mode-wrapper');
+            const allWrapper = document.getElementById('all-steps-wrapper');
+
+            if (view === 'guided') {
+                btnGuided.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 bg-brand-accent text-brand-dark shadow-md shadow-brand-accent/15";
+                btnAll.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 text-slate-400 hover:text-white";
+                guidedWrapper.classList.remove('hidden');
+                allWrapper.classList.add('hidden');
+                renderGuidedStep();
+            } else {
+                btnAll.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 bg-brand-accent text-brand-dark shadow-md shadow-brand-accent/15";
+                btnGuided.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 text-slate-400 hover:text-white";
+                guidedWrapper.classList.add('hidden');
+                allWrapper.classList.remove('hidden');
+                renderAllStepsList();
+            }
+        }
+
+        // Render Guided Step Content
+        function renderGuidedStep() {
+            const step = LESSON_STEPS[currentStepIndex];
+            const contentArea = document.getElementById('dynamic-step-content');
+            
+            // Build command list for the step
+            let commandsHTML = `
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold text-slate-500 uppercase tracking-widest block">Línea de comando</label>
+                    <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 flex items-center justify-between group">
+                        <code class="code-font text-xs sm:text-sm text-brand-cyan select-all block pr-8 overflow-x-auto">${step.code}</code>
+                        <button id="copy-btn-${step.number}" onclick="copyToClipboard('${step.code}', 'copy-btn-${step.number}')" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar Comando">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            if (step.verifyCode) {
+                commandsHTML += `
+                    <div class="space-y-2 mt-4">
+                        <label class="text-[11px] font-bold text-slate-500 uppercase tracking-widest block">Línea de verificación (Recomendada)</label>
+                        <div class="relative bg-slate-900 border border-brand-border rounded-xl p-4 flex items-center justify-between group">
+                            <code class="code-font text-xs sm:text-sm text-brand-magenta select-all block pr-8 overflow-x-auto">${step.verifyCode}</code>
+                            <button id="copy-verify-btn-${step.number}" onclick="copyToClipboard('${step.verifyCode}', 'copy-verify-btn-${step.number}')" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" title="Copiar Comando">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            contentArea.innerHTML = `
+                <div class="space-y-3">
+                    <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                        ${step.title}
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        ${step.desc}
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-brand-accent/[0.03] border border-brand-accent/20 flex gap-3 text-xs sm:text-sm text-brand-accent">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                    <div>
+                        <strong class="font-bold">¿Por qué es importante?</strong>
+                        <p class="text-slate-400 text-xs mt-0.5">${step.alert}</p>
+                    </div>
+                </div>
+
+                ${commandsHTML}
+            `;
+
+            // Update auxiliary structures
+            document.getElementById('step-badge').innerText = step.badge;
+            document.getElementById('dynamic-step-tip').innerText = step.tip;
+
+            // Handle navigation buttons disabled state
+            document.getElementById('prev-btn').disabled = currentStepIndex === 0;
+            document.getElementById('next-btn').disabled = currentStepIndex === LESSON_STEPS.length - 1;
+
+            // Trigger visual progress updating
+            updateProgressDOM();
+        }
+
+        // Render timeline style of all steps
+        function renderAllStepsList() {
+            const timeline = document.getElementById('all-steps-timeline');
+            timeline.innerHTML = LESSON_STEPS.map((step, idx) => {
+                const isCompleted = completedSteps.has(idx);
+                return `
+                    <div class="bg-brand-card border ${isCompleted ? 'border-brand-accent/30 shadow-brand-accent/5' : 'border-brand-border'} rounded-2xl p-6 relative transition-all">
+                        <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Paso ${step.number} de 8</span>
+                            ${isCompleted ? `
+                                <span class="px-2 py-0.5 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[10px] text-brand-accent font-bold flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Completado
+                                </span>
+                            ` : `
+                                <button onclick="quickJumpToStep(${idx})" class="text-[10px] font-bold text-brand-cyan hover:underline uppercase tracking-wider">
+                                    Ver en Modo Guiado &rarr;
+                                </button>
+                            `}
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">${step.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">${step.desc}</p>
+                        
+                        <div class="relative bg-slate-900 border border-brand-border rounded-xl p-3.5 flex items-center justify-between">
+                            <code class="code-font text-xs text-brand-cyan overflow-x-auto select-all pr-8 block">${step.code}</code>
+                            <button id="all-copy-btn-${step.number}" onclick="copyToClipboard('${step.code}', 'all-copy-btn-${step.number}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            </button>
+                        </div>
+                        
+                        <div class="mt-4 flex justify-end">
+                            <button onclick="triggerSpecificStepCommand(${idx})" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl transition-all flex items-center gap-2">
+                                <svg class="w-3.5 h-3.5 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                Probar Comando
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render roadmap indicator boxes (little grid bottom right)
+        function renderRoadmap() {
+            const grid = document.getElementById('roadmap-grid');
+            grid.innerHTML = LESSON_STEPS.map((step, idx) => {
+                const isCompleted = completedSteps.has(idx);
+                const isActive = idx === currentStepIndex && activeView === 'guided';
+                
+                let btnClass = "py-3 rounded-xl flex flex-col items-center justify-center border text-center transition-all duration-150 relative ";
+                if (isActive) {
+                    btnClass += "bg-brand-accent/10 border-brand-accent text-brand-accent font-bold ring-2 ring-brand-accent/20";
+                } else if (isCompleted) {
+                    btnClass += "bg-emerald-950/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-950/20";
+                } else {
+                    btnClass += "bg-slate-900 border-brand-border text-slate-400 hover:text-white hover:border-slate-600";
+                }
+
+                return `
+                    <button onclick="quickJumpToStep(${idx})" class="${btnClass}">
+                        <span class="text-xs font-bold leading-none">${step.number}</span>
+                        ${isCompleted ? `
+                            <svg class="w-3 h-3 text-emerald-400 absolute top-1 right-1" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                        ` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Quick navigation to step
+        function quickJumpToStep(index) {
+            currentStepIndex = index;
+            if (activeView !== 'guided') {
+                switchView('guided');
+            } else {
+                renderGuidedStep();
+            }
+            renderRoadmap();
+        }
+
+        // Copy mechanism utilizing execCommand (safe for frame permissions)
+        function copyToClipboard(text, elementId) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'absolute';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    const btn = document.getElementById(elementId);
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = `
+                        <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    `;
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Error al copiar texto', err);
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // Trigger step command simulation
+        function triggerStepCommand() {
+            triggerSpecificStepCommand(currentStepIndex);
+        }
+
+        // Generic terminal executor
+        function triggerSpecificStepCommand(idx) {
+            const terminalHistory = document.getElementById('terminal-history');
+            const step = LESSON_STEPS[idx];
+            
+            // Mark step as completed
+            completedSteps.add(idx);
+            
+            // Build virtual output in terminal
+            let commandExecutionHTML = `<div class="space-y-1.5 animate-fadeIn">`;
+            
+            step.terminalResponse.forEach((line) => {
+                if (line.startsWith('admin@ubuntu-server:~$')) {
+                    commandExecutionHTML += `<div class="text-brand-cyan select-none">${line}</div>`;
+                } else if (line.includes('Hecho') || line.includes('éxito') || line.includes('coincide') || line.includes('operativo')) {
+                    commandExecutionHTML += `<div class="text-brand-accent font-semibold">${line}</div>`;
+                } else if (line.startsWith('●') || line.includes('Active:')) {
+                    commandExecutionHTML += `<div class="text-emerald-400">${line}</div>`;
+                } else {
+                    commandExecutionHTML += `<div class="text-slate-400 pl-2 border-l border-slate-800">${line}</div>`;
+                }
+            });
+            commandExecutionHTML += `</div>`;
+            
+            // Append and scroll
+            terminalHistory.innerHTML += commandExecutionHTML;
+            
+            // Trigger automatic scrolling of terminal
+            const screen = document.getElementById('terminal-screen');
+            setTimeout(() => {
+                screen.scrollTo({
+                    top: screen.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 50);
+
+            // Give a visual custom alert for accomplishment if it's the last step
+            if (completedSteps.size === LESSON_STEPS.length) {
+                unlockEvaluativeQuiz();
+                showCustomModal(
+                    "¡Laboratorio Completado con Éxito!",
+                    "Has simulado correctamente toda la secuencia oficial de NGINX. El módulo de examen evaluativo ahora está desbloqueado al final de la página. ¡Demuestra lo aprendido!",
+                    "success"
+                );
+            }
+
+            // Refresh DOM components
+            updateProgressDOM();
+            renderRoadmap();
+            if (activeView === 'all') {
+                renderAllStepsList();
+            }
+        }
+
+        // Wipe simulated terminal screen
+        function clearTerminal() {
+            document.getElementById('terminal-history').innerHTML = `
+                <div class="text-slate-500">[Terminal reestablecida]</div>
+            `;
+        }
+
+        // Step navigation logic
+        function prevStep() {
+            if (currentStepIndex > 0) {
+                currentStepIndex--;
+                renderGuidedStep();
+                renderRoadmap();
+            }
+        }
+
+        function nextStep() {
+            if (currentStepIndex < LESSON_STEPS.length - 1) {
+                currentStepIndex++;
+                renderGuidedStep();
+                renderRoadmap();
+            }
+        }
+
+        // Global Progress Updates
+        function updateProgressDOM() {
+            const pct = Math.round((completedSteps.size / LESSON_STEPS.length) * 100);
+            
+            // Updates text representations
+            document.getElementById('global-progress-text').innerText = `Paso ${currentStepIndex + 1} de 8 (${pct}%)`;
+            document.getElementById('global-progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-badge').innerText = `${pct}%`;
+            
+            // Quiz lock screen bar
+            const lockBar = document.getElementById('quiz-lock-progress-bar');
+            if (lockBar) {
+                lockBar.style.width = `${pct}%`;
+            }
+        }
+
+        // Lab reset triggers
+        function resetLab() {
+            completedSteps.clear();
+            currentStepIndex = 0;
+            clearTerminal();
+            
+            // Reset Quiz state
+            quizActive = false;
+            currentQuizIndex = 0;
+            quizScore = 0;
+            
+            // Hide/Lock elements
+            const lockOverlay = document.getElementById('quiz-lock-overlay');
+            if (lockOverlay) lockOverlay.classList.remove('hidden');
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-completion-panel').classList.add('hidden');
+            document.getElementById('quiz-badge').innerText = "Cuestionario Bloqueado";
+            document.getElementById('quiz-badge').className = "px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold";
+            
+            switchView('guided');
+            updateProgressDOM();
+            renderRoadmap();
+            
+            showCustomModal("Entorno restablecido", "Se ha borrado el progreso del laboratorio y el historial del simulador SSH.", "info");
+        }
+
+        // Unlock evaluative component
+        function unlockEvaluativeQuiz() {
+            const overlay = document.getElementById('quiz-lock-overlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+            }
+            
+            // Load and display first quiz question
+            document.getElementById('quiz-content').classList.remove('hidden');
+            document.getElementById('quiz-badge').innerText = "Examen Disponible";
+            document.getElementById('quiz-badge').className = "px-2.5 py-1 rounded-full bg-brand-magenta/20 border border-brand-magenta/30 text-brand-magenta text-xs font-semibold";
+            
+            loadQuizQuestion();
+        }
+
+        // Quiz Logic
+        function loadQuizQuestion() {
+            const q = QUIZ_QUESTIONS[currentQuizIndex];
+            
+            document.getElementById('quiz-progress-text').innerText = `Pregunta ${currentQuizIndex + 1} de ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-question').innerText = q.question;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => {
+                return `
+                    <button onclick="selectQuizOption(${idx})" class="w-full text-left p-4 rounded-xl bg-slate-800/50 hover:bg-slate-800 border border-brand-border hover:border-slate-700 transition-all text-xs sm:text-sm text-slate-300 flex gap-3 relative overflow-hidden group">
+                        <span class="w-5 h-5 rounded-full bg-slate-700/80 flex items-center justify-center text-[10px] font-bold text-white shrink-0 group-hover:bg-brand-magenta transition-all">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span class="flex-1">${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Reset action elements
+            document.getElementById('quiz-feedback').innerText = "Selecciona la respuesta correcta...";
+            document.getElementById('quiz-feedback').className = "text-xs font-semibold text-slate-500 italic";
+            document.getElementById('quiz-action-btn').disabled = true;
+        }
+
+        function selectQuizOption(index) {
+            const q = QUIZ_QUESTIONS[currentQuizIndex];
+            const feedbackText = document.getElementById('quiz-feedback');
+            const actionBtn = document.getElementById('quiz-action-btn');
+            
+            // Re-render buttons to lock state and show correct color
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => {
+                let btnStyles = "p-4 rounded-xl border text-xs sm:text-sm flex gap-3 w-full text-left transition-all ";
+                let badgeStyles = "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white shrink-0 ";
+                
+                if (idx === q.correctIndex) {
+                    btnStyles += "bg-emerald-950/20 border-emerald-500/40 text-emerald-300";
+                    badgeStyles += "bg-emerald-500 text-slate-950";
+                } else if (idx === index) {
+                    btnStyles += "bg-red-950/20 border-red-500/40 text-red-300";
+                    badgeStyles += "bg-red-500 text-white";
+                } else {
+                    btnStyles += "bg-slate-900/40 border-brand-border/40 text-slate-600 cursor-not-allowed";
+                    badgeStyles += "bg-slate-800 text-slate-600";
+                }
+
+                return `
+                    <button disabled class="${btnStyles}">
+                        <span class="${badgeStyles}">${String.fromCharCode(65 + idx)}</span>
+                        <span class="flex-1">${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Handle evaluation score
+            if (index === q.correctIndex) {
+                quizScore++;
+                feedbackText.innerText = q.feedback;
+                feedbackText.className = "text-xs font-semibold text-emerald-400";
+            } else {
+                feedbackText.innerText = "Respuesta incorrecta. No te preocupes, ¡la opción correcta ha sido destacada en verde!";
+                feedbackText.className = "text-xs font-semibold text-red-400";
+            }
+
+            // Update score badge representation
+            const totalPct = Math.round((quizScore / (currentQuizIndex + 1)) * 100);
+            document.getElementById('quiz-score').innerText = `Puntuación: ${totalPct}%`;
+
+            // Enable next question
+            actionBtn.disabled = false;
+            if (currentQuizIndex === QUIZ_QUESTIONS.length - 1) {
+                actionBtn.innerText = "Ver Resultados";
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIndex < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIndex++;
+                loadQuizQuestion();
+            } else {
+                // Completed quiz entirely
+                document.getElementById('quiz-content').classList.add('hidden');
+                document.getElementById('quiz-completion-panel').classList.remove('hidden');
+                
+                document.getElementById('quiz-badge').innerText = "Cuestionario Completado";
+                document.getElementById('quiz-badge').className = "px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold";
+            }
+        }
+
+        // Custom simulated Modals
+        function showCustomModal(title, body, type = 'info') {
+            const modal = document.getElementById('custom-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const iconContainer = document.getElementById('modal-icon-container');
+
+            modalTitle.innerText = title;
+            modalBody.innerHTML = body;
+
+            // Define styling colors based on notification type
+            if (type === 'success') {
+                iconContainer.className = "w-10 h-10 rounded-xl bg-brand-accent/10 border border-brand-accent/30 text-brand-accent flex items-center justify-center";
+                iconContainer.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+            } else if (type === 'info') {
+                iconContainer.className = "w-10 h-10 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan flex items-center justify-center";
+                iconContainer.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+            }
+
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('pointer-events-none', 'opacity-0');
+        }
+
+        // Certificate generation logic
+        function generateCertificate() {
+            const inputName = document.getElementById('cert-student-name').value.trim();
+            const studentName = inputName || "Administrador de Sistemas";
+            
+            // Set fields inside cert
+            document.getElementById('cert-viewer-name').innerText = studentName;
+            
+            // Format today's date in Spanish style
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = today.toLocaleDateString('es-ES', options);
+            document.getElementById('cert-date').innerText = formattedDate;
+
+            // Generate unique random cert hash
+            const chars = '0123456789ABCDEF';
+            let randomHash = 'NX-';
+            for (let i = 0; i < 4; i++) randomHash += chars[Math.floor(Math.random() * 16)];
+            randomHash += '-' + today.getFullYear().toString().substr(-2);
+            document.getElementById('cert-id').innerText = randomHash;
+
+            // Open certificate view overlay
+            const certModal = document.getElementById('cert-modal');
+            certModal.classList.remove('pointer-events-none', 'opacity-0');
+        }
+
+        function closeCertModal() {
+            document.getElementById('cert-modal').classList.add('pointer-events-none', 'opacity-0');
+        }
+    </script>
+</body>
+</html>
