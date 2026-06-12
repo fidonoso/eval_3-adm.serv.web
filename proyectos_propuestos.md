@@ -207,7 +207,52 @@ Cada estudiante debe entregar un informe técnico que contemple las siguientes s
 - Problemas encontrados y soluciones
 - Mejoras propuestas
 
-## Criterios de Evaluación del Informe
+## Fechas de Entrega
+
+| Entrega | Fecha | Descripción |
+|---------|-------|-------------|
+| **Primera Entrega** | 03 de Julio 2026 | Avance significativo |
+| **Segunda Entrega** | Por definir | Entrega completa |
+
+---
+
+## Primera Entrega — 03 de Julio 2026 (Avance Significativo)
+
+> **Objetivo:** Demostrar progreso en la instalación de servicios y estructura de datos.
+
+| N° | Criterio | Puntaje |
+|----|----------|---------|
+| 1 | PostgreSQL instalado desde repositorio PGDG y activo | 10 pts |
+| 2 | Usuario personalizado + base de datos creada | 5 pts |
+| 3 | Tablas creadas con relaciones y constraints | 15 pts |
+| 4 | Datos de prueba populados | 5 pts |
+| 5 | API básica con endpoints GET funcionando | 15 pts |
+| 6 | NGINX instalado desde repositorio oficial | 5 pts |
+| 7 | Informe parcial (Arquitectura + Implementación BD) | 10 pts |
+| **Total Primera Entrega** | | **65 pts** |
+
+> **No se requiere para la primera entrega:**
+> - HTTPS/SSL configurado
+> - Endpoints POST/PUT/DELETE completos
+> - NGINX como proxy inverso
+
+---
+
+## Segunda Entrega — Por Definir (Entrega Completa)
+
+> **Objetivo:** Proyecto completamente funcional con NGINX y HTTPS.
+
+| N° | Criterio | Puntaje |
+|----|----------|---------|
+| 1 | API completa (todos los endpoints CRUD) | 20 pts |
+| 2 | NGINX configurado como proxy inverso | 10 pts |
+| 3 | HTTPS con certificado OpenSSL | 10 pts |
+| 4 | Informe final completo | 10 pts |
+| **Total Segunda Entrega** | | **50 pts** |
+
+---
+
+## Criterios de Evaluación del Informe (Segunda Entrega)
 
 | N° | Criterio | Puntaje |
 |----|----------|---------|
@@ -709,6 +754,156 @@ curl http://localhost:3000/...
 # Verificar HTTPS (con certificado autofirmado)
 curl -k https://proyecto.local/...
 ```
+
+---
+
+---
+
+## Proyecto 16 — Sistema de Gestión de Parqueos
+
+### Descripción
+
+Sistema para gestionar estacionamiento de vehículos con reservas de espacios, control de tiempo y facturación por hora.
+
+### Requerimientos de Base de Datos
+
+| Tabla | Campos |
+|-------|--------|
+| `clientes` | id (PK), nombre, email, telefono, placa_vehiculo, tipo_vehiculo |
+| `espacios` | id (PK), numero, piso, estado (disponible/ocupado/mantenimiento), precio_hora |
+| `reservas` | id (PK), espacio_id (FK), cliente_id (FK), fecha_entrada, fecha_salida, hora_entrada, hora_salida, total_pagar, estado (activa/finalizada/cancelada) |
+| `pagos` | id (PK), reserva_id (FK), monto, metodo_pago (efectivo/tarjeta), fecha_pago, comprobante |
+
+### Endpoints API Requeridos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/espacios` | Listar espacios disponibles |
+| GET | `/espacios/disponibles?fecha=...` | Espacios libres en fecha |
+| POST | `/reservas` | Crear reserva |
+| GET | `/reservas/:id` | Ver detalles de reserva |
+| PUT | `/reservas/:id/salida` | Registrar salida y calcular costo |
+| POST | `/pagos` | Registrar pago |
+| GET | `/pagos/reserva/:reserva_id` | Ver pagos de reserva |
+
+---
+
+## Proyecto 17 — Sistema de Notas y Calificaciones
+
+### Descripción
+
+Plataforma para gestionar notas de estudiantes por curso, con cálculo de promedios y reportes académicos.
+
+### Requerimientos de Base de Datos
+
+| Tabla | Campos |
+|-------|--------|
+| `estudiantes` | id (PK), nombre, email, rut, fecha_nacimiento, estado |
+| `cursos` | id (PK), nombre, año, semestre, profesor_id (FK), estado |
+| `profesores` | id (PK), nombre, email, rut, especialidad |
+| `asignaturas` | id (PK), curso_id (FK), nombre, creditos |
+| `notas` | id (PK), estudiante_id (FK), asignatura_id (FK), tipo_evaluacion (control/prueba/examen), nota, fecha_evaluacion |
+| `promedios` | id (PK), estudiante_id (FK), asignatura_id (FK), promedio, estado (aprobado/reprobado) |
+
+### Endpoints API Requeridos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/estudiantes` | Listar estudiantes |
+| POST | `/estudiantes` | Agregar estudiante |
+| GET | `/cursos` | Listar cursos |
+| GET | `/cursos/:id/estudiantes` | Estudiantes por curso |
+| POST | `/notas` | Registrar nota |
+| GET | `/notas/estudiante/:estudiante_id` | Notas del estudiante |
+| GET | `/promedios/asignatura/:asignatura_id` | Promedios por asignatura |
+
+---
+
+## Proyecto 18 — Sistema de Control de Asistencia
+
+### Descripción
+
+Sistema para registrar asistencia de empleados, con reportes de horas trabajadas y puntualidad.
+
+### Requerimientos de Base de Datos
+
+| Tabla | Campos |
+|-------|--------|
+| `empleados` | id (PK), nombre, email, rut, cargo, horario_entrada, horario_salida |
+| `asistencias` | id (PK), empleado_id (FK), fecha, hora_entrada, hora_salida, estado (presente/ausente/tarde), minutos_retraso |
+| `permisos` | id (PK), empleado_id (FK), fecha_inicio, fecha_fin, motivo, estado (aprobado/rechazado/pendiente) |
+| `reportes` | id (PK), empleado_id (FK), mes, año, total_dias, dias_asistidos, horas_trabajadas, puntualidad |
+
+### Endpoints API Requeridos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/empleados` | Listar empleados |
+| POST | `/asistencias/entrada` | Registrar entrada |
+| POST | `/asistencias/salida` | Registrar salida |
+| GET | `/asistencias/empleado/:empleado_id` | Historial de asistencia |
+| GET | `/asistencias/fecha/:fecha` | Asistencia por fecha |
+| POST | `/permisos` | Solicitar permiso |
+| GET | `/reportes/empleado/:empleado_id/:mes/:año` | Reporte mensual |
+
+---
+
+## Proyecto 19 — Gestor de Contactos Empresariales
+
+### Descripción
+
+Sistema para gestionar contactos B2B, empresas asociadas, reuniones y seguimiento comercial.
+
+### Requerimientos de Base de Datos
+
+| Tabla | Campos |
+|-------|--------|
+| `empresas` | id (PK), nombre, rut, giro, direccion, telefono, email, sitio_web |
+| `contactos` | id (PK), empresa_id (FK), nombre, cargo, email, telefono, linkedin |
+| `reuniones` | id (PK), contacto_id (FK), empresa_id (FK), fecha, hora, lugar, asunto, estado (programada/realizada/cancelada), observaciones |
+| `seguimientos` | id (PK), reunion_id (FK), fecha, nota, proximo_paso, estado |
+
+### Endpoints API Requeridos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/empresas` | Listar empresas |
+| POST | `/empresas` | Agregar empresa |
+| GET | `/contactos/empresa/:empresa_id` | Contactos por empresa |
+| POST | `/reuniones` | Programar reunión |
+| GET | `/reuniones/:contacto_id` | Historial de reuniones |
+| PUT | `/reuniones/:id/estado` | Actualizar estado |
+| POST | `/seguimientos` | Agregar seguimiento |
+
+---
+
+## Proyecto 20 — Sistema de Votaciones Electrónicas
+
+### Descripción
+
+Plataforma para realizar votaciones digitales con candidatos, registro de votos y resultados en tiempo real.
+
+### Requerimientos de Base de Datos
+
+| Tabla | Campos |
+|-------|--------|
+| `votaciones` | id (PK), titulo, descripcion, fecha_inicio, fecha_fin, estado (activa/cerrada), tipo (unica/opcion_multiple) |
+| `candidatos` | id (PK), votacion_id (FK), nombre, propuesta, foto_url, votos_count |
+| `votantes` | id (PK), nombre, email, rut, token_votacion (único), ha_votado |
+| `votos` | id (PK), votacion_id (FK), candidato_id (FK), votante_id (FK), fecha_voto |
+| `resultados` | id (PK), votacion_id (FK), candidato_id (FK), total_votos, porcentaje |
+
+### Endpoints API Requeridos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/votaciones` | Listar votaciones activas |
+| POST | `/votaciones` | Crear votación |
+| POST | `/candidatos` | Agregar candidato |
+| GET | `/candidatos/:votacion_id` | Candidatos de votación |
+| POST | `/votantes/registrar` | Registrar votante |
+| POST | `/votos` | Emitir voto |
+| GET | `/resultados/:votacion_id` | Ver resultados en tiempo real |
 
 ---
 

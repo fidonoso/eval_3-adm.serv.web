@@ -101,7 +101,7 @@
             <nav class="flex flex-wrap gap-2 text-xs">
                 <a href="#arquitectura" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-cyan transition-all text-gray-300 hover:text-cyber-cyan">Arquitectura</a>
                 <a href="#requisitos" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-purple transition-all text-gray-300 hover:text-cyber-purple">Requisitos</a>
-                <a href="#proyectos" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-pink transition-all text-gray-300 hover:text-cyber-pink">Proyectos (15)</a>
+                <a href="#proyectos" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-pink transition-all text-gray-300 hover:text-cyber-pink">Proyectos (20)</a>
                 <a href="#evaluacion" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 hover:border-cyber-green transition-all text-gray-300 hover:text-cyber-green">Rúbrica</a>
             </nav>
         </div>
@@ -485,6 +485,96 @@ export default pool;</pre>
 
         <!-- SECCIÓN 4: ENTREGABLES Y RÚBRICA INTERACTIVA -->
         <section id="evaluacion" class="space-y-8">
+            <!-- FECHAS DE ENTREGA -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-dark-900 border border-cyber-purple/30 rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-cyber-purple/10 border border-cyber-purple/30 flex items-center justify-center">
+                            <svg class="h-5 w-5 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m8 4V3m-8 4h8m-8 8h8m-8 8h8M5 7h14v14H5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-base font-bold text-white">Primera Entrega</h4>
+                            <span class="text-xs text-cyber-purple font-semibold">03 de Julio 2026</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-4">Avance significativo del proyecto.</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between text-gray-300">
+                            <span>PostgreSQL instalado (PGDG)</span>
+                            <span class="text-cyber-cyan font-mono">10 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>Usuario + Base de datos</span>
+                            <span class="text-cyber-cyan font-mono">5 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>Tablas con relaciones</span>
+                            <span class="text-cyber-cyan font-mono">15 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>Datos de prueba</span>
+                            <span class="text-cyber-cyan font-mono">5 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>API básica (GET)</span>
+                            <span class="text-cyber-cyan font-mono">15 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>NGINX instalado</span>
+                            <span class="text-cyber-cyan font-mono">5 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>Informe parcial</span>
+                            <span class="text-cyber-cyan font-mono">10 pts</span>
+                        </div>
+                        <div class="flex justify-between border-t border-dark-700 pt-2 mt-2">
+                            <span class="font-bold text-white">Total</span>
+                            <span class="font-bold text-cyber-purple font-mono">65 pts</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-gray-500 mt-3">No se requiere: HTTPS, NGINX proxy, endpoints POST/PUT/DELETE</p>
+                </div>
+
+                <div class="bg-dark-900 border border-cyber-green/30 rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-10 w-10 rounded-xl bg-cyber-green/10 border border-cyber-green/30 flex items-center justify-center">
+                            <svg class="h-5 w-5 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-base font-bold text-white">Segunda Entrega</h4>
+                            <span class="text-xs text-cyber-green font-semibold">Por definir</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-4">Proyecto completamente funcional.</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between text-gray-300">
+                            <span>API completa (CRUD)</span>
+                            <span class="text-cyber-cyan font-mono">20 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>NGINX proxy inverso</span>
+                            <span class="text-cyber-cyan font-mono">10 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>HTTPS (OpenSSL)</span>
+                            <span class="text-cyber-cyan font-mono">10 pts</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>Informe final</span>
+                            <span class="text-cyber-cyan font-mono">10 pts</span>
+                        </div>
+                        <div class="flex justify-between border-t border-dark-700 pt-2 mt-2">
+                            <span class="font-bold text-white">Total</span>
+                            <span class="font-bold text-cyber-green font-mono">50 pts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="flex items-center gap-3">
                 <div class="h-8 w-8 rounded-lg bg-cyber-green/10 border border-cyber-green/20 flex items-center justify-center">
                     <svg class="h-4 w-4 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -970,6 +1060,114 @@ export default pool;</pre>
                     { metodo: "GET", ruta: "/postulaciones/vacante/:vacante_id", desc: "Postulaciones por vacante" },
                     { metodo: "GET", ruta: "/postulaciones/postulante/:postulante_id", desc: "Mis postulaciones" },
                     { metodo: "PUT", ruta: "/postulaciones/:id/estado", desc: "Actualizar estado" }
+                ]
+            },
+            {
+                id: 16,
+                titulo: "Proyecto 16 — Sistema de Gestión de Parqueos",
+                categoria: "servicios",
+                descripcion: "Sistema para gestionar estacionamiento de vehículos con reservas de espacios, control de tiempo y facturación por hora.",
+                tablas: [
+                    { nombre: "clientes", campos: "id (PK), nombre, email, telefono, placa_vehiculo, tipo_vehiculo" },
+                    { nombre: "espacios", campos: "id (PK), numero, piso, estado (disponible/ocupado/mantenimiento), precio_hora" },
+                    { nombre: "reservas", campos: "id (PK), espacio_id (FK), cliente_id (FK), fecha_entrada, fecha_salida, hora_entrada, hora_salida, total_pagar, estado" },
+                    { nombre: "pagos", campos: "id (PK), reserva_id (FK), monto, metodo_pago, fecha_pago, comprobante" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/espacios", desc: "Listar espacios disponibles" },
+                    { metodo: "GET", ruta: "/espacios/disponibles?fecha=...", desc: "Espacios libres en fecha" },
+                    { metodo: "POST", ruta: "/reservas", desc: "Crear reserva" },
+                    { metodo: "GET", ruta: "/reservas/:id", desc: "Ver detalles de reserva" },
+                    { metodo: "PUT", ruta: "/reservas/:id/salida", desc: "Registrar salida y calcular costo" },
+                    { metodo: "POST", ruta: "/pagos", desc: "Registrar pago" },
+                    { metodo: "GET", ruta: "/pagos/reserva/:reserva_id", desc: "Ver pagos de reserva" }
+                ]
+            },
+            {
+                id: 17,
+                titulo: "Proyecto 17 — Sistema de Notas y Calificaciones",
+                categoria: "educacion",
+                descripcion: "Plataforma para gestionar notas de estudiantes por curso, con cálculo de promedios y reportes académicos.",
+                tablas: [
+                    { nombre: "estudiantes", campos: "id (PK), nombre, email, rut, fecha_nacimiento, estado" },
+                    { nombre: "cursos", campos: "id (PK), nombre, año, semestre, profesor_id (FK), estado" },
+                    { nombre: "profesores", campos: "id (PK), nombre, email, rut, especialidad" },
+                    { nombre: "asignaturas", campos: "id (PK), curso_id (FK), nombre, creditos" },
+                    { nombre: "notas", campos: "id (PK), estudiante_id (FK), asignatura_id (FK), tipo_evaluacion, nota, fecha_evaluacion" },
+                    { nombre: "promedios", campos: "id (PK), estudiante_id (FK), asignatura_id (FK), promedio, estado (aprobado/reprobado)" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/estudiantes", desc: "Listar estudiantes" },
+                    { metodo: "POST", ruta: "/estudiantes", desc: "Agregar estudiante" },
+                    { metodo: "GET", ruta: "/cursos", desc: "Listar cursos" },
+                    { metodo: "GET", ruta: "/cursos/:id/estudiantes", desc: "Estudiantes por curso" },
+                    { metodo: "POST", ruta: "/notas", desc: "Registrar nota" },
+                    { metodo: "GET", ruta: "/notas/estudiante/:estudiante_id", desc: "Notas del estudiante" },
+                    { metodo: "GET", ruta: "/promedios/asignatura/:asignatura_id", desc: "Promedios por asignatura" }
+                ]
+            },
+            {
+                id: 18,
+                titulo: "Proyecto 18 — Sistema de Control de Asistencia",
+                categoria: "recursos_humanos",
+                descripcion: "Sistema para registrar asistencia de empleados, con reportes de horas trabajadas y puntualidad.",
+                tablas: [
+                    { nombre: "empleados", campos: "id (PK), nombre, email, rut, cargo, horario_entrada, horario_salida" },
+                    { nombre: "asistencias", campos: "id (PK), empleado_id (FK), fecha, hora_entrada, hora_salida, estado (presente/ausente/tarde), minutos_retraso" },
+                    { nombre: "permisos", campos: "id (PK), empleado_id (FK), fecha_inicio, fecha_fin, motivo, estado" },
+                    { nombre: "reportes", campos: "id (PK), empleado_id (FK), mes, año, total_dias, dias_asistidos, horas_trabajadas, puntualidad" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/empleados", desc: "Listar empleados" },
+                    { metodo: "POST", ruta: "/asistencias/entrada", desc: "Registrar entrada" },
+                    { metodo: "POST", ruta: "/asistencias/salida", desc: "Registrar salida" },
+                    { metodo: "GET", ruta: "/asistencias/empleado/:empleado_id", desc: "Historial de asistencia" },
+                    { metodo: "GET", ruta: "/asistencias/fecha/:fecha", desc: "Asistencia por fecha" },
+                    { metodo: "POST", ruta: "/permisos", desc: "Solicitar permiso" },
+                    { metodo: "GET", ruta: "/reportes/empleado/:empleado_id/:mes/:año", desc: "Reporte mensual" }
+                ]
+            },
+            {
+                id: 19,
+                titulo: "Proyecto 19 — Gestor de Contactos Empresariales",
+                categoria: "crm",
+                descripcion: "Sistema para gestionar contactos B2B, empresas asociadas, reuniones y seguimiento comercial.",
+                tablas: [
+                    { nombre: "empresas", campos: "id (PK), nombre, rut, giro, direccion, telefono, email, sitio_web" },
+                    { nombre: "contactos", campos: "id (PK), empresa_id (FK), nombre, cargo, email, telefono, linkedin" },
+                    { nombre: "reuniones", campos: "id (PK), contacto_id (FK), empresa_id (FK), fecha, hora, lugar, asunto, estado, observaciones" },
+                    { nombre: "seguimientos", campos: "id (PK), reunion_id (FK), fecha, nota, proximo_paso, estado" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/empresas", desc: "Listar empresas" },
+                    { metodo: "POST", ruta: "/empresas", desc: "Agregar empresa" },
+                    { metodo: "GET", ruta: "/contactos/empresa/:empresa_id", desc: "Contactos por empresa" },
+                    { metodo: "POST", ruta: "/reuniones", desc: "Programar reunión" },
+                    { metodo: "GET", ruta: "/reuniones/:contacto_id", desc: "Historial de reuniones" },
+                    { metodo: "PUT", ruta: "/reuniones/:id/estado", desc: "Actualizar estado" },
+                    { metodo: "POST", ruta: "/seguimientos", desc: "Agregar seguimiento" }
+                ]
+            },
+            {
+                id: 20,
+                titulo: "Proyecto 20 — Sistema de Votaciones Electrónicas",
+                categoria: "votacion",
+                descripcion: "Plataforma para realizar votaciones digitales con candidatos, registro de votos y resultados en tiempo real.",
+                tablas: [
+                    { nombre: "votaciones", campos: "id (PK), titulo, descripcion, fecha_inicio, fecha_fin, estado, tipo" },
+                    { nombre: "candidatos", campos: "id (PK), votacion_id (FK), nombre, propuesta, foto_url, votos_count" },
+                    { nombre: "votantes", campos: "id (PK), nombre, email, rut, token_votacion (único), ha_votado" },
+                    { nombre: "votos", campos: "id (PK), votacion_id (FK), candidato_id (FK), votante_id (FK), fecha_voto" },
+                    { nombre: "resultados", campos: "id (PK), votacion_id (FK), candidato_id (FK), total_votos, porcentaje" }
+                ],
+                endpoints: [
+                    { metodo: "GET", ruta: "/votaciones", desc: "Listar votaciones activas" },
+                    { metodo: "POST", ruta: "/votaciones", desc: "Crear votación" },
+                    { metodo: "POST", ruta: "/candidatos", desc: "Agregar candidato" },
+                    { metodo: "GET", ruta: "/candidatos/:votacion_id", desc: "Candidatos de votación" },
+                    { metodo: "POST", ruta: "/votantes/registrar", desc: "Registrar votante" },
+                    { metodo: "POST", ruta: "/votos", desc: "Emitir voto" },
+                    { metodo: "GET", ruta: "/resultados/:votacion_id", desc: "Ver resultados en tiempo real" }
                 ]
             }
         ];
